@@ -103,6 +103,10 @@ function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
+function cleanText(value) {
+  return value.replace(/\s+/g, " ").trim();
+}
+
 function formatRupiah(amount) {
   return `Rp${String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`;
 }
@@ -148,6 +152,9 @@ function readMenu() {
   if (!rows.length) fail("CSV kosong. Baris pertama harus berisi nama kolom.");
 
   const header = rows.shift().map((column) => column.trim());
+  if (header.length === 1 && /[;\t]/.test(header[0])) {
+    fail("CSV tidak memakai pemisah koma. Simpan ulang sebagai CSV dengan pemisah koma (,).");
+  }
   if (header.some((column) => column === "")) {
     fail("Ada nama kolom yang kosong di baris pertama CSV.");
   }
@@ -182,7 +189,7 @@ function readMenu() {
       return;
     }
 
-    const name = row.nama_item;
+    const name = cleanText(row.nama_item);
     if (!name) {
       errors.push(`baris ${line}: nama_item kosong.`);
       return;
@@ -194,7 +201,7 @@ function readMenu() {
     }
 
     const category = { makanan: "Makanan", minuman: "Minuman" }[
-      (row.kategori ?? "").toLowerCase()
+      cleanText(row.kategori ?? "").toLowerCase()
     ];
     if (!category) {
       errors.push(`baris ${line}: kategori "${row.kategori ?? ""}" harus Makanan atau Minuman.`);
@@ -211,7 +218,7 @@ function readMenu() {
     }
 
     let photo = "";
-    const photoName = row.foto ?? "";
+    const photoName = cleanText(row.foto ?? "");
 
     if (!photoName) {
       warnings.push(`baris ${line}: foto belum diisi untuk "${name}"; placeholder dipakai.`);
@@ -232,8 +239,8 @@ function readMenu() {
       name,
       category,
       price,
-      description: row.deskripsi ?? "",
-      variant: row.varian ?? "",
+      description: cleanText(row.deskripsi ?? ""),
+      variant: cleanText(row.varian ?? ""),
       available,
       photo,
       line,
