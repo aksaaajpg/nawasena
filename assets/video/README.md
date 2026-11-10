@@ -16,23 +16,51 @@ nawasena-loop.mp4
 
 ## Setelah video tersedia
 
-1. Buka header di setiap halaman.
-2. Aktifkan kembali baris `<source>` yang saat ini dikomentari.
-3. Tambahkan atribut berikut pada elemen `<video>`:
+Ada dua tempat yang memakai video: slide kedua hero Beranda dan panel mega menu di
+setiap halaman. Keduanya masih memakai poster contoh.
 
-```html
-autoplay muted loop playsinline
-```
+### 1. Hero Beranda
+
+Buka `index.html`, cari elemen `<video class="hero-slide__media">`, lalu:
+
+1. Aktifkan baris `<source>` yang saat ini dikomentari.
+2. Tambahkan `autoplay muted loop playsinline` pada elemen `<video>`.
+3. Pastikan `poster` memakai frame pertama video.
+
+JavaScript slider akan memutar video hanya saat slide video aktif dan menjeda video
+saat slide lain ditampilkan.
+
+### 2. Mega menu
+
+Buka `index.html`, `menu/index.html`, `menu/makanan/index.html`,
+`menu/minuman/index.html`, `tentang/index.html`, dan `lokasi/index.html`.
+Cari elemen `<video class="mega-media__video">`, lalu:
+
+1. Aktifkan baris `<source>` yang saat ini dikomentari.
+2. Tambahkan `autoplay muted loop playsinline` pada elemen `<video>`.
+3. Ganti poster dengan frame pertama video.
 
 Poster saat ini memakai:
 
 ```text
-/assets/images/mega-poster.jpg
+/assets/images/hero-video-poster.jpg
 ```
 
-Ganti poster dengan frame pertama video agar tidak ada kedipan saat video dimuat.
+Ganti dengan frame pertama video agar tidak ada kedipan saat video dimuat.
 
 ## Jika ingin memakai foto saja
+
+### Hero Beranda
+
+Ganti elemen `<video>...</video>` di slide kedua dengan:
+
+```html
+<img class="hero-slide__media" src="/assets/images/foto-suasana.jpg" alt="Suasana NAWASENA">
+```
+
+Hapus juga elemen `.hero-slide__play` dan label "Contoh video" pada slide tersebut.
+
+### Mega menu
 
 Ganti elemen `<video>...</video>` dengan:
 

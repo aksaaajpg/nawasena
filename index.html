@@ -70,7 +70,7 @@
             <figure class="mega-media">
               <!-- Setelah video tersedia, tambahkan atribut autoplay muted loop playsinline
                    dan aktifkan kembali baris <source> di bawah. -->
-              <video class="mega-media__video" poster="/assets/images/mega-poster.jpg" preload="none" muted playsinline aria-label="Contoh video suasana NAWASENA">
+              <video class="mega-media__video" poster="/assets/images/hero-video-poster.jpg" preload="none" muted playsinline aria-label="Contoh video suasana NAWASENA">
                 <!-- Setelah video tersedia, tambahkan:
                      <source src="/assets/video/nawasena-loop.mp4" type="video/mp4"> -->
                 Browser tidak mendukung video.
@@ -79,12 +79,12 @@
             </figure>
 
             <figure class="mega-media">
-              <img class="mega-media__img" src="/assets/images/mega-foto-1.jpg" alt="Contoh foto suasana kedai" loading="lazy">
+              <img class="mega-media__img" src="/assets/images/hero-foto-1.jpg" alt="Contoh foto suasana kedai" loading="lazy">
               <figcaption class="mega-media__tag">Foto</figcaption>
             </figure>
 
             <figure class="mega-media">
-              <img class="mega-media__img" src="/assets/images/mega-foto-2.jpg" alt="Contoh foto menu" loading="lazy">
+              <img class="mega-media__img" src="/assets/images/hero-foto-2.jpg" alt="Contoh foto menu" loading="lazy">
               <figcaption class="mega-media__tag">Foto</figcaption>
             </figure>
           </div>
@@ -95,8 +95,31 @@
   </header>
 
   <main id="main">
-    <section class="hero container">
-      <div class="hero-copy">
+    <section class="hero-slider" data-slider role="region" aria-roledescription="carousel" aria-label="Foto dan video suasana NAWASENA">
+      <div class="hero-slider__track" data-slider-track>
+        <article class="hero-slide is-active" role="group" aria-roledescription="slide" aria-label="1 dari 3: Foto suasana kedai">
+          <img class="hero-slide__media" src="/assets/images/hero-foto-1.jpg" alt="Contoh foto suasana kedai" fetchpriority="high">
+          <span class="hero-slide__tag">Contoh foto · Suasana kedai</span>
+        </article>
+
+        <article class="hero-slide hero-slide--video" role="group" aria-roledescription="slide" aria-label="2 dari 3: Video suasana kedai" aria-hidden="true" inert>
+          <video class="hero-slide__media" poster="/assets/images/hero-video-poster.jpg" muted loop playsinline preload="none" aria-label="Contoh video suasana kedai">
+            <!-- Setelah video asli tersedia, aktifkan baris <source> di bawah. -->
+            <!-- <source src="/assets/video/nawasena-loop.mp4" type="video/mp4"> -->
+          </video>
+          <span class="hero-slide__play" aria-hidden="true"></span>
+          <span class="hero-slide__tag">Contoh video · Suasana kedai</span>
+        </article>
+
+        <article class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 dari 3: Foto menu" aria-hidden="true" inert>
+          <img class="hero-slide__media" src="/assets/images/hero-foto-2.jpg" alt="Contoh foto menu" loading="lazy">
+          <span class="hero-slide__tag">Contoh foto · Menu</span>
+        </article>
+      </div>
+
+      <div class="hero-slider__scrim" aria-hidden="true"></div>
+
+      <div class="hero-slider__content container">
         <p class="eyebrow">Kedai kopi · Makanan · Minuman</p>
         <h1>Ngopi, makan, lalu mampir lagi.</h1>
         <p class="lead">
@@ -104,12 +127,27 @@
           ke kedai. Tidak ada pemesanan online di versi ini.
         </p>
         <div class="actions">
-          <a class="btn btn--primary" href="/menu/">Lihat Menu</a>
-          <a class="btn btn--ghost" href="/lokasi/">Lokasi &amp; Jam</a>
+          <a class="btn btn--light" href="/menu/">Lihat Menu</a>
+          <a class="btn btn--ghost btn--on-media" href="/lokasi/">Lokasi &amp; Jam</a>
         </div>
       </div>
-      <div class="ph ph--shop hero-media" role="img" aria-label="Placeholder foto suasana kedai">
-        <span>Foto suasana kedai</span>
+
+      <div class="hero-slider__controls container">
+        <div class="hero-slider__dots" role="group" aria-label="Pilih slide">
+          <button class="hero-dot is-active" type="button" data-slide-to="0" aria-label="Tampilkan slide 1" aria-current="true"></button>
+          <button class="hero-dot" type="button" data-slide-to="1" aria-label="Tampilkan slide 2"></button>
+          <button class="hero-dot" type="button" data-slide-to="2" aria-label="Tampilkan slide 3"></button>
+        </div>
+
+        <p class="hero-slider__counter"><span data-slider-current>1</span><span class="hero-slider__total">/ 3</span></p>
+
+        <div class="hero-slider__buttons">
+          <button class="hero-arrow" type="button" data-slider-prev aria-label="Slide sebelumnya">&#8592;</button>
+          <button class="hero-arrow hero-arrow--pause" type="button" data-slider-pause aria-label="Jeda slideshow" aria-pressed="false">
+            <span class="pause-icon" aria-hidden="true"></span>
+          </button>
+          <button class="hero-arrow" type="button" data-slider-next aria-label="Slide berikutnya">&#8594;</button>
+        </div>
       </div>
     </section>
 

@@ -33,6 +33,10 @@ Logo · Beranda · Menu (mega menu) · Tentang · Lokasi
 
 Navbar membentang penuh dari tepi kiri ke tepi kanan tanpa container.
 
+Di **Beranda**, header menempel transparan di atas slideshow layar penuh dan berubah
+menjadi krem setelah halaman digeser. Halaman lain memakai header krem solid dengan
+announcement bar.
+
 **Mobile:**
 
 - Logo + tombol menu bulat.
@@ -50,7 +54,9 @@ Navbar membentang penuh dari tepi kiri ke tepi kanan tanpa container.
 
 ### Beranda `/`
 
-1. Hero: foto kedai, nama, satu kalimat, tombol **Lihat Menu**.
+1. Hero slideshow layar penuh: dua foto dan satu video suasana kedai sebagai latar,
+   navbar transparan di atasnya, judul, satu kalimat, tombol **Lihat Menu**.
+   Bergeser otomatis tiap 6 detik, dengan kontrol jeda, panah, dan titik slide.
 2. Dua kartu kategori besar: **Makanan** dan **Minuman**.
 3. Menu unggulan (3–4 item) — hanya jika pemilik sudah menentukan unggulannya.
 4. Tentang singkat.

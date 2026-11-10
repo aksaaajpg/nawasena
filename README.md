@@ -5,8 +5,8 @@ Project ini dibangun dari nol dan **tidak memakai dokumen, desain, atau kode dar
 
 ## Status
 
-**Fase 1 — Wireframe HTML/CSS + mega menu.** Semua halaman utama sudah bisa dibuka di browser.
-Konten, foto, logo, warna, dan font masih placeholder.
+**Fase 1 — Wireframe HTML/CSS + hero slider + mega menu.** Semua halaman utama sudah bisa
+dibuka di browser. Konten, foto, video, logo, warna, dan font masih placeholder.
 
 ## Keputusan awal
 
@@ -52,6 +52,20 @@ path absolut (`/css/style.css`), jadi harus lewat server lokal.
 | `/tentang/` | Tentang |
 | `/lokasi/` | Lokasi |
 
+## Hero Beranda
+
+Beranda memakai slideshow layar penuh ala Kopi Ketje: media menjadi latar belakang,
+navbar transparan menumpang di atasnya, dan header berubah menjadi krem setelah halaman
+digeser.
+
+- Tiga slide: dua foto dan satu video.
+- Bergeser otomatis tiap 6 detik; berhenti saat fokus masuk ke slider atau saat tombol
+  jeda ditekan.
+- Kontrol: titik slide, panah sebelumnya/berikutnya, tombol jeda, dan geser di layar sentuh.
+- Autoplay dimatikan bila pengunjung memakai `prefers-reduced-motion`.
+- Slide video saat ini hanya menampilkan poster dengan gerakan halus. File video belum ada,
+  jadi baris `<source>` masih dikomentari di `index.html`.
+
 ## Navbar dan media
 
 Navbar memakai pola lebar ala Kopi Ketje: logo di kiri, tautan tersusun horizontal
@@ -61,12 +75,15 @@ sampai tepi kanan, dan bar membentang penuh tanpa kotak container.
   Panel berisi tautan Makanan, Minuman, dan tiga kartu media (satu video, dua foto).
 - **Mobile:** tombol bulat di kanan membuka menu layar penuh, lengkap dengan media
   yang bisa digeser menyamping.
+- **Beranda saja:** header transparan dan menempel di atas hero; halaman lain memakai
+  header krem solid dan announcement bar.
 
 Area media memakai elemen `<video>` dengan poster contoh. Untuk memakai video asli:
 
 1. Taruh file `nawasena-loop.mp4` di `assets/video/`.
-2. Tambahkan atribut `autoplay muted loop playsinline` pada `<video>`.
-3. Ganti poster dengan frame pertama video.
+2. Aktifkan baris `<source>` di slide video Beranda dan di panel mega menu.
+3. Tambahkan atribut `autoplay muted loop playsinline` pada elemen `<video>`.
+4. Ganti poster dengan frame pertama video.
 
 Kalau hanya ingin memakai foto, ganti elemen `<video>` dengan `<img>` — panduan ada di
 `assets/video/README.md`.
@@ -112,8 +129,8 @@ dirapikan dengan build step atau komponen agar tidak perlu mengubah banyak file 
 ## Yang masih placeholder
 
 - Logo — masih berupa wordmark teks.
-- Foto — masih kotak gradien dengan label.
-- Video navbar — masih poster contoh; file video belum ada.
+- Foto — masih gradien abstrak dengan label "Contoh foto".
+- Video — masih poster contoh; file video belum ada.
 - Nama menu dan harga — masih "Nama menu" dan "Harga menyusul".
 - Alamat, jam buka, dan kontak — masih "Menyusul".
 - Warna dan font — masih sementara.
