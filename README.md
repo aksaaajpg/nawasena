@@ -5,10 +5,12 @@ Project ini dibangun dari nol dan **tidak memakai dokumen, desain, atau kode dar
 
 ## Status
 
-**Fase 2 — audit PRD dan perbaikan Tahap A.** Semua halaman utama sudah bisa dibuka.
-Pipeline data menu dari CSV ke HTML statis sudah siap, aksesibilitas dasar sudah
-diperbaiki, dan halaman kategori menampilkan empty state sampai data resmi masuk.
-Konten, foto, video, logo, warna, dan font masih placeholder.
+**Fase 2 — Tahap A selesai; menunggu konten pemilik.** Semua halaman utama sudah bisa
+dibuka. Pipeline data menu dari CSV ke HTML statis sudah siap, aksesibilitas dasar sudah
+diperbaiki, copy internal sudah dibersihkan, dan halaman kategori menampilkan empty state
+sampai data resmi masuk. Paket permintaan konten ada di
+`docs/07-owner-content-request.md`. Konten, foto, video, logo, warna, dan font masih
+placeholder.
 
 ## Keputusan awal
 
@@ -108,6 +110,13 @@ halaman tetap diedit manual. Jika CSV belum berisi item, halaman menampilkan emp
 yang jelas, bukan menu contoh. Kolom `harga` diisi angka (`15000`) dan script menulisnya
 sebagai `Rp15.000`.
 
+## Permintaan konten ke pemilik
+
+Paket siap kirim ada di `docs/07-owner-content-request.md`. Isinya: format
+`content/menu.csv`, spesifikasi foto dan video, data kedai yang perlu diisi, template
+izin publikasi, pesan WhatsApp, dan urutan pengerjaan setelah data masuk. Checklist
+lengkap tetap ada di `docs/01-content-checklist.md`.
+
 ## Struktur folder
 
 ```text
@@ -134,7 +143,8 @@ nawasena/
 │   ├── 03-references.md
 │   ├── 04-sitemap.md
 │   ├── 05-prd.md
-│   └── 06-audit-prd.md
+│   ├── 06-audit-prd.md
+│   └── 07-owner-content-request.md
 ├── content/
 │   ├── README.md
 │   └── menu.csv
@@ -160,17 +170,20 @@ statis ke dua halaman kategori.
   `content/menu.csv` diisi.
 - Foto menu — placeholder “Foto menyusul” hanya muncul jika item sudah ada tetapi
   fotonya belum tersedia.
-- Alamat, jam buka, dan kontak — masih "Menyusul".
+- Alamat, jam buka, dan kontak — masih "Belum tersedia".
 - Warna dan font — masih sementara.
-- Teks cerita dan deskripsi kategori — masih contoh.
+- Cerita dan info kedai — masih empty state yang jelas.
+- Menu unggulan — section Beranda belum diaktifkan sampai ada pilihan pemilik.
+- Footer — masih minimal; menunggu alamat, jam, dan kontak resmi.
 
 ## Langkah berikutnya
 
-1. Lihat wireframe dan tandai bagian yang ingin diubah.
-2. Isi `docs/00-brief.md` — bagian bertanda `TBD`.
-3. Wawancara pemilik NAWASENA memakai `docs/02-owner-interview.md`.
-4. Lengkapi `docs/01-content-checklist.md` dan `content/menu.csv`.
-5. Jalankan `node scripts/build-menu.mjs` setelah CSV diisi.
-6. Pilih arah visual dari `docs/03-references.md`.
-7. Ganti placeholder dengan data dan foto resmi.
-8. Uji di HP, tablet, dan desktop sebelum deploy.
+1. Kirim `docs/07-owner-content-request.md` ke pemilik.
+2. Lihat hasil di browser dan tandai bagian yang ingin diubah.
+3. Isi `docs/00-brief.md` — bagian bertanda `TBD`.
+4. Wawancara pemilik NAWASENA memakai `docs/02-owner-interview.md`.
+5. Lengkapi `docs/01-content-checklist.md` dan `content/menu.csv`.
+6. Jalankan `node scripts/build-menu.mjs` setelah CSV diisi.
+7. Pilih arah visual dari `docs/03-references.md`.
+8. Ganti placeholder dengan data dan foto resmi.
+9. Uji di HP, tablet, dan desktop sebelum deploy.

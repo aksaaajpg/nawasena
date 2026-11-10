@@ -2,11 +2,15 @@
 
 Tempat menaruh data dan aset mentah dari pemilik NAWASENA.
 
+Panduan lengkap untuk meminta data ke pemilik ada di
+`docs/07-owner-content-request.md`.
+
 ## File
 
 - `menu.csv` — satu-satunya sumber data menu. Buka dengan Excel, Numbers, atau Google Sheets.
 - `assets/logo/` — logo asli (SVG atau PNG transparan).
 - `assets/images/` — foto menu dan foto kedai.
+- `assets/video/nawasena-loop.mp4` — video suasana kedai, jika tersedia.
 - `assets/fonts/` — font berlisensi, jika ada.
 
 ## Kolom `menu.csv`

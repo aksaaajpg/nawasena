@@ -4,7 +4,9 @@
 **Acuan:** `docs/05-prd.md` versi 0.1
 **Cakupan:** 6 halaman, CSS, JavaScript, build menu, struktur konten, dan aksesibilitas dasar
 **Status:** Audit selesai. Perbaikan Tahap A sudah dikerjakan, termasuk sumber data menu
-(A-03) dan empty state kategori (A-14).
+(A-03) dan empty state kategori (A-14). Copy internal sudah dibersihkan dari halaman
+publik, dan paket permintaan konten untuk pemilik tersedia di
+`docs/07-owner-content-request.md`.
 
 ## 1. Ringkasan
 
@@ -110,7 +112,7 @@ tetap terbuka.
 
 - `menu/makanan/index.html` dan `menu/minuman/index.html` — empty state; belum ada item resmi.
 - `tentang/index.html:113` — “Bagian cerita”
-- `lokasi/index.html:111` — “Menyusul”
+- `lokasi/index.html` — “Belum tersedia”
 - Semua foto masih placeholder gradien.
 
 **Dampak:** Website belum bisa dipublikasikan sebagai katalog resmi. Pengunjung akan
@@ -274,7 +276,7 @@ Instagram, dan tautan Maps. Jangan mengarang tautan.
 
 **Severity:** P1 (konten)
 **Requirement:** Prinsip konten PRD, FR-H09
-**Bukti:**
+**Bukti saat audit:**
 
 - `index.html:127` — “Tidak ada pemesanan online di versi ini.”
 - `menu/index.html:134–137` — “Catatan wireframe…”
@@ -284,10 +286,13 @@ Instagram, dan tautan Maps. Jangan mengarang tautan.
 **Dampak:** Bahasa internal proyek terlihat oleh pengunjung. Ini mengurangi kesan
 profesional dan tidak boleh ikut terbit.
 
-**Status:** Sebagian — copy menu sudah dihapus; Tentang dan Lokasi masih placeholder.
+**Status:** Sebagian — copy internal sudah dibersihkan: “Tidak ada pemesanan online di
+versi ini.”, catatan wireframe, label “Wireframe”, dan “Contoh struktur” sudah dihapus.
+Placeholder data seperti alamat, jam buka, kontak, dan cerita tetap ada sampai pemilik
+mengirim data resmi.
 
-**Tindakan:** Ganti dengan copy final yang berasal dari pemilik. Catatan internal
-dipindahkan ke dokumen, bukan ke halaman publik.
+**Tindakan:** Ganti empty state dan placeholder data dengan copy final dari pemilik.
+Jangan mengarang isi. Panduan pengumpulan ada di `docs/07-owner-content-request.md`.
 
 ### A-13 — Ikon play pada slide video menyesatkan
 
@@ -456,8 +461,8 @@ Keterangan: **P** pass, **S** partial, **F** fail, **G** gap, **O** opsional.
 
 | ID | Status | Catatan |
 |---|---|---|
-| FR-L01 | F | Alamat “Menyusul” |
-| FR-L02 | F | Jam buka “Menyusul” |
+| FR-L01 | F | Alamat “Belum tersedia” |
+| FR-L02 | F | Jam buka “Belum tersedia” |
 | FR-L03 | F | Belum ada tautan Maps |
 | FR-L04 | F | Belum ada WhatsApp |
 | FR-L05 | O | Fasilitas menunggu konfirmasi |
@@ -482,7 +487,7 @@ Keterangan: **P** pass, **S** partial, **F** fail, **G** gap, **O** opsional.
 |---|---|
 | Enam halaman HTTP 200 tanpa 404 | Lulus |
 | Halaman menu sinkron dengan `content/menu.csv` | Lulus (`--check`) |
-| Tidak ada teks placeholder | Belum; Tentang/Lokasi masih placeholder |
+| Tidak ada teks placeholder | Belum; data kedai masih empty state, copy internal sudah bersih |
 | Semua item punya nama, harga, foto resmi | Belum |
 | Harga format konsisten | Belum; script siap, data harga belum ada |
 | Navigasi keyboard desktop/mobile | Sebagian; focus trap sudah ada, belum diuji browser |
@@ -531,21 +536,25 @@ Keterangan: **P** pass, **S** partial, **F** fail, **G** gap, **O** opsional.
 | 10 | Pindahkan inline style ke CSS (A-19) | Selesai |
 | 11 | Tambahkan `role="group"` pada media mega menu (A-20) | Selesai |
 | 12 | Putuskan dan kerjakan sumber data menu (A-03) | Selesai — `scripts/build-menu.mjs` |
+| 13 | Bersihkan copy internal dan label “Wireframe” (A-12) | Selesai untuk copy internal; data kedai menunggu pemilik |
 
 Validasi Tahap A: `node --check js/main.js` dan `node --check scripts/build-menu.mjs`
 lulus, `node scripts/build-menu.mjs --check` melaporkan halaman sinkron, kurung CSS
 seimbang (235/235), tidak ada `style=` atau ikon play tersisa, semua rute dan aset utama
-HTTP 200, tidak ada tautan internal rusak, tidak ada ID duplikat, dan tidak ada lompatan
-heading. Empty state kategori juga sudah aktif (A-14).
+HTTP 200, tidak ada tautan internal rusak, tidak ada ID duplikat, tidak ada lompatan
+heading, dan tidak ada catatan wireframe atau label “Wireframe” di halaman publik.
+Empty state kategori juga sudah aktif (A-14). Paket permintaan konten ada di
+`docs/07-owner-content-request.md`.
 
 ### Tahap B — setelah konten dari pemilik masuk
 
-1. Ganti seluruh menu, harga, foto, dan video.
-2. Isi cerita Tentang dan seluruh info Lokasi.
-3. Lengkapi footer dan tautan kontak.
-4. Ganti semua copy internal dan label “Contoh”.
-5. Tambahkan favicon, OG image, canonical, dan sitemap.
-6. Verifikasi kontras teks di atas foto asli.
+1. Kirim paket permintaan konten (`docs/07-owner-content-request.md`) ke pemilik.
+2. Ganti seluruh menu, harga, foto, dan video.
+3. Isi cerita Tentang dan seluruh info Lokasi.
+4. Lengkapi footer dan tautan kontak.
+5. Ganti sisa empty state dan label “Contoh” setelah aset asli masuk.
+6. Tambahkan favicon, OG image, canonical, dan sitemap.
+7. Verifikasi kontras teks di atas foto asli.
 
 ### Tahap C — QA dan rilis
 
@@ -571,6 +580,6 @@ prototipe layak dilanjutkan, tetapi belum layak disebut final. Struktur dan inte
 utama sudah benar; yang perlu dibereskan adalah konten asli, detail aksesibilitas yang
 belum diuji di perangkat, dan bukti pengujian.
 
-Rekomendasi: Tahap A sudah selesai. Berikutnya Tahap B: kumpulkan konten dan aset dari
-pemilik, isi `content/menu.csv`, lalu ganti placeholder. Jangan menambah fitur baru
+Rekomendasi: Tahap A sudah selesai. Berikutnya Tahap B: kirim paket permintaan konten
+ke pemilik, isi `content/menu.csv`, lalu ganti placeholder. Jangan menambah fitur baru
 sebelum temuan P0 dan P1 selesai.

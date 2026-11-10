@@ -4,6 +4,9 @@
 
 **Cara pakai:** ubah `[ ]` menjadi `[x]` jika sudah siap. Tulis status di kolom catatan.
 
+**Paket siap kirim:** format CSV, spesifikasi foto/video, template izin, dan pesan
+WhatsApp ada di `docs/07-owner-content-request.md`.
+
 | Status | Arti |
 |---|---|
 | `[ ]` | Belum ada |
@@ -32,11 +35,11 @@ Gunakan `content/menu.csv` untuk mengumpulkan data.
 - [ ] Harga resmi per item
 - [ ] Deskripsi singkat per item (boleh kosong jika tidak perlu)
 - [ ] Varian yang tersedia (contoh: panas/dingin, ukuran, level gula)
-- [ ] Status ketersediaan: selalu ada / musiman / sementara habis
+- [ ] Status ketersediaan: `ya` atau `tidak` di CSV; detail musiman tulis di kolom catatan
 - [ ] Item unggulan yang ingin ditonjolkan
 - [ ] Konfirmasi siapa yang berwenang mengubah harga
 
-## C. Foto
+## C. Foto dan video
 
 - [ ] Foto setiap item menu
 - [ ] Foto hero / suasana kedai
@@ -44,9 +47,20 @@ Gunakan `content/menu.csv` untuk mengumpulkan data.
 - [ ] Foto tim atau proses penyajian (opsional)
 - [ ] Izin tertulis atau lisan dari pemilik foto
 - [ ] Nama file foto sesuai nama item
-- [ ] Resolusi minimal 1200 px untuk sisi terpanjang
+- [ ] Resolusi minimal 1200 px untuk foto menu dan 2000 px untuk foto hero
 
 **Aturan:** jangan memakai foto dari internet, Google Images, atau akun lain tanpa izin.
+
+### Video (opsional, tetapi diminta PRD)
+
+- [ ] Video suasana kedai 5–10 detik
+- [ ] Format MP4 H.264, landscape 1920 × 1080
+- [ ] Ukuran di bawah 5 MB, tanpa audio atau teks
+- [ ] Nama file `nawasena-loop.mp4` di `assets/video/`
+- [ ] Izin menampilkan video
+
+Jika video belum ada, putuskan apakah slide video tetap berupa poster atau dihapus
+sementara.
 
 ## D. Informasi kedai
 

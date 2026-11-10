@@ -333,9 +333,10 @@ Website dianggap siap rilis jika:
 Prototipe sudah dibuat mendahului PRD. Status di bawah adalah kondisi saat PRD versi ini
 disusun, bukan tanda bahwa requirement sudah final.
 
-Hasil audit lengkap ada di `docs/06-audit-prd.md`. Setelah perbaikan Tahap A:
-29 requirement pass, 4 partial, 6 fail, 0 gap, dan 3 opsional. Temuan P0/P1 harus
-diselesaikan sebelum menambah fitur baru.
+Hasil audit lengkap ada di `docs/06-audit-prd.md`. Setelah perbaikan Tahap A dan
+pembersihan copy internal: 29 requirement pass, 4 partial, 6 fail, 0 gap, dan 3 opsional.
+Temuan P0/P1 harus diselesaikan sebelum menambah fitur baru. Paket permintaan konten
+untuk pemilik ada di `docs/07-owner-content-request.md`.
 
 | Area | Status | Catatan |
 |---|---|---|
@@ -343,7 +344,7 @@ diselesaikan sebelum menambah fitur baru.
 | Navbar + mega menu | Ada | Focus trap mobile ada; belum diuji di perangkat |
 | Hero slideshow | Ada | Foto masih placeholder; video baru poster |
 | Halaman menu | Ada | Dibangun dari `content/menu.csv`; data resmi belum ada |
-| Tentang dan Lokasi | Ada | Konten masih `TBD` |
+| Tentang dan Lokasi | Ada | Empty state yang jelas; konten menunggu pemilik |
 | Responsif | Sebagian | Perlu uji di perangkat asli |
 | Aksesibilitas | Sebagian | Perbaikan Tahap A selesai; belum diuji browser |
 | Konten asli | Belum | Menunggu pemilik |
@@ -352,13 +353,14 @@ diselesaikan sebelum menambah fitur baru.
 ## 16. Langkah berikutnya
 
 1. Review PRD ini bersama pemilik dan dosen.
-2. Isi bagian `TBD` di brief dan PRD.
-3. Lengkapi checklist konten dan `content/menu.csv`.
-4. Jalankan `node scripts/build-menu.mjs` setelah data menu masuk.
-5. Perbaiki temuan P0/P1 yang tersisa: konten, video, footer, dan QA.
-6. Ganti placeholder dengan data dan aset asli.
-7. Uji di HP, tablet, dan desktop.
-8. Deploy.
+2. Kirim `docs/07-owner-content-request.md` ke pemilik.
+3. Isi bagian `TBD` di brief dan PRD.
+4. Lengkapi checklist konten dan `content/menu.csv`.
+5. Jalankan `node scripts/build-menu.mjs` setelah data menu masuk.
+6. Perbaiki temuan P0/P1 yang tersisa: konten, video, footer, dan QA.
+7. Ganti placeholder dengan data dan aset asli.
+8. Uji di HP, tablet, dan desktop.
+9. Deploy.
 
 ## 17. Riwayat perubahan
 
