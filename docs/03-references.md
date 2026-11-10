@@ -8,13 +8,34 @@ Referensi dipakai untuk **mempelajari pola**, bukan untuk disalin. Jangan mengam
 
 | Peran | Website | Alasan memilih | Yang diambil |
 |---|---|---|---|
-| **Utama: struktur & menu** | [TUKU](https://www.tuku.coffee/id) | Kedai kopi Indonesia dengan katalog menu yang jelas, tab kategori, dan nuansa hangat | Susunan hero, tab Makanan/Minuman, grid menu, section cerita dan lokasi |
+| **Utama: struktur & isi** | [Kopi Ketje](https://kopiketje.com) | Kedai kopi lokal, punya cabang di Lampung, dan model kontennya paling dekat dengan kebutuhan NAWASENA | Pola kategori menu, kartu produk + harga, halaman About, info lokasi, kontak |
 | **Kedua: tipografi & foto** | [Blue Bottle Coffee](https://bluebottlecoffee.com) | Disiplin visual tinggi: banyak ruang kosong, hierarki teks jelas, foto produk bersih | Skala judul, spacing, cara menampilkan foto produk |
 | **Ketiga: kesederhanaan & mobile** | [% Arabica](https://arabica.coffee) | Minimal, fokus ke produk, nyaman dibuka di HP | Navigasi ringkas, penggunaan whitespace, satu fokus per layar |
 
 **Aturan:** jangan memakai lebih dari tiga referensi utama. Terlalu banyak referensi membuat desain tidak konsisten.
 
-**Jika TUKU tidak bisa dibuka:** lihat snapshot di [Wayback Machine](https://web.archive.org/web/*/tuku.coffee).
+**Cadangan:** [TUKU](https://www.tuku.coffee/id) hanya jika butuh ide layout hero atau panel foto. Bukan referensi utama lagi.
+
+## Catatan tentang Kopi Ketje
+
+Kopi Ketje dipakai sebagai **referensi struktur dan model konten**, bukan referensi visual.
+
+**Ambil:**
+
+- Menu dipisah per kategori, dengan tab/pilihan kategori yang terlihat.
+- Kartu produk berisi nama, foto, dan harga.
+- Halaman About berisi cerita brand, visi/misi, dan foto.
+- Halaman Store/Lokasi berisi alamat, jam, dan tautan Maps.
+- Kontak dan media sosial terlihat jelas di footer.
+
+**Jangan ambil:**
+
+- Gaya visualnya. Situs ini terasa seperti template lama (footer masih 2019), jadi jangan dijadikan patokan tampilan.
+- Store locator banyak cabang. NAWASENA hanya satu lokasi.
+- Tombol unduh aplikasi iOS/Android.
+- Section News, Event, dan Promo jika pemilik belum punya isinya.
+- Tombol "Load More" jika menu hanya sedikit. Tampilkan semua item.
+- Format harga "IDR 15K". Untuk pelanggan lokal, pakai "Rp15.000".
 
 ---
 
@@ -22,6 +43,7 @@ Referensi dipakai untuk **mempelajari pola**, bukan untuk disalin. Jangan mengam
 
 | Situs | Yang diambil | Yang tidak diambil |
 |---|---|---|
+| [Kopi Ketje](https://kopiketje.com) | Kategori menu, kartu produk + harga, struktur About, info lokasi, kontak | Gaya visual template lama, store locator multi-cabang, tombol aplikasi |
 | [TUKU](https://www.tuku.coffee/id) | Layout panel berdampingan, tab kategori, foto besar, ritme section, nuansa hangat | Aset, ilustrasi, copy, dan kode |
 | [Blue Bottle Coffee](https://bluebottlecoffee.com) | Tipografi tenang, banyak ruang kosong, foto produk yang bersih | Struktur e-commerce dan harga |
 | [% Arabica](https://arabica.coffee) | Tampilan minimal, keberanian memakai ruang kosong | Kesan terlalu premium |
@@ -90,11 +112,11 @@ Isi tabel ini sebelum mendesain. Tujuannya memaksa kita menulis **apa yang diamb
 | Bagian halaman | Referensi | Yang diambil | Adaptasi untuk NAWASENA |
 |---|---|---|---|
 | Hero beranda | TUKU | Foto besar, judul singkat, satu tombol utama | Foto kedai asli, judul dan tombol sesuai identitas |
-| Menu | TUKU | Tab Makanan / Minuman | Tab yang sama, data dari `content/menu-template.csv` |
+| Menu | Kopi Ketje | Tab kategori + daftar produk | Tab Makanan / Minuman, data dari `content/menu-template.csv` |
 | Kartu menu | Blue Bottle | Foto bersih, harga tidak mendominasi | Foto rasio tetap, nama + harga yang mudah dipindai |
 | Navigasi HP | % Arabica | Menu ringkas, sedikit item | Brand + tombol menu sederhana |
-| Cerita | Stumptown | Ritme teks dan foto | Cerita singkat dari pemilik, bukan karangan |
-| Lokasi | Tanamera | Alamat, jam buka, tautan Maps | Data resmi NAWASENA |
+| Cerita | Kopi Ketje | Cerita brand, visi/misi, foto | Cerita singkat dari pemilik, bukan karangan |
+| Lokasi | Kopi Ketje | Alamat, jam buka, tautan Maps | Satu lokasi NAWASENA, tanpa store locator |
 
 **Cara mengisi:**
 
