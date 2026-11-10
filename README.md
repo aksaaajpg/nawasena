@@ -5,7 +5,8 @@ Project ini dibangun dari nol dan **tidak memakai dokumen, desain, atau kode dar
 
 ## Status
 
-**Fase 0 — Discovery.** Belum ada kode produksi. Yang sedang disiapkan adalah brief, data mitra, dan keputusan desain.
+**Fase 1 — Wireframe HTML/CSS.** Semua halaman utama sudah bisa dibuka di browser.
+Konten, foto, logo, warna, dan font masih placeholder.
 
 ## Keputusan awal
 
@@ -22,16 +23,54 @@ Project ini dibangun dari nol dan **tidak memakai dokumen, desain, atau kode dar
 ## Alur kerja
 
 ```text
-Brief → Inventaris konten → PRD → IA & wireframe → Desain visual → Coding → QA → Deploy
+Brief → Inventaris konten → Wireframe awal → PRD ringkas → Desain visual → Coding final → QA → Deploy
 ```
 
-Dokumen PRD **belum dibuat**. PRD disusun setelah brief dan data mitra cukup lengkap, supaya isinya tidak berisi asumsi.
+Wireframe awal sudah dibuat untuk menguji struktur. PRD ringkas disusun setelah data mitra
+cukup, supaya isinya tidak berisi asumsi.
+
+## Cara melihat wireframe
+
+Jalankan server dari folder proyek:
+
+```sh
+cd ~/nawasena
+python3 -m http.server 8000
+```
+
+Lalu buka **http://localhost:8000** di browser.
+
+Jangan membuka `index.html` langsung dengan klik dua kali. CSS dan JavaScript memakai
+path absolut (`/css/style.css`), jadi harus lewat server lokal.
+
+| URL | Halaman |
+|---|---|
+| `/` | Beranda |
+| `/menu/` | Menu — pintu masuk kategori |
+| `/menu/makanan/` | Makanan |
+| `/menu/minuman/` | Minuman |
+| `/tentang/` | Tentang |
+| `/lokasi/` | Lokasi |
 
 ## Struktur folder
 
 ```text
 nawasena/
-├── README.md
+├── index.html
+├── menu/
+│   ├── index.html
+│   ├── makanan/
+│   │   └── index.html
+│   └── minuman/
+│       └── index.html
+├── tentang/
+│   └── index.html
+├── lokasi/
+│   └── index.html
+├── css/
+│   └── style.css
+├── js/
+│   └── main.js
 ├── docs/
 │   ├── 00-brief.md
 │   ├── 01-content-checklist.md
@@ -47,12 +86,24 @@ nawasena/
     └── fonts/
 ```
 
-Folder `css/`, `js/`, dan `index.html` akan dibuat setelah struktur informasi dan wireframe disetujui.
+Header dan footer masih ditulis ulang di setiap halaman. Untuk versi final, bagian ini bisa
+dirapikan dengan build step atau komponen agar tidak perlu mengubah banyak file sekaligus.
+
+## Yang masih placeholder
+
+- Logo — masih berupa wordmark teks.
+- Foto — masih kotak gradien dengan label.
+- Nama menu dan harga — masih "Nama menu" dan "Harga menyusul".
+- Alamat, jam buka, dan kontak — masih "Menyusul".
+- Warna dan font — masih sementara.
+- Teks cerita dan deskripsi kategori — masih contoh.
 
 ## Langkah berikutnya
 
-1. Isi `docs/00-brief.md` — bagian bertanda `TBD`.
-2. Wawancara pemilik NAWASENA memakai `docs/02-owner-interview.md`.
-3. Lengkapi `docs/01-content-checklist.md` dan `content/menu-template.csv`.
-4. Pilih satu arah visual dari `docs/03-references.md`.
-5. Baru susun PRD v1.0.
+1. Lihat wireframe dan tandai bagian yang ingin diubah.
+2. Isi `docs/00-brief.md` — bagian bertanda `TBD`.
+3. Wawancara pemilik NAWASENA memakai `docs/02-owner-interview.md`.
+4. Lengkapi `docs/01-content-checklist.md` dan `content/menu-template.csv`.
+5. Pilih arah visual dari `docs/03-references.md`.
+6. Ganti placeholder dengan data dan foto resmi.
+7. Uji di HP, tablet, dan desktop sebelum deploy.
