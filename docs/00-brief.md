@@ -52,7 +52,7 @@ Website bukan toko online. Tidak ada pemesanan, pembayaran, atau akun pelanggan 
 ### Termasuk dalam MVP
 
 - Halaman Beranda.
-- Halaman atau bagian Menu dengan kategori Makanan dan Minuman.
+- Halaman Menu sebagai pintu masuk, dengan halaman terpisah untuk Makanan dan Minuman.
 - Setiap item menampilkan nama, foto, harga, dan deskripsi singkat.
 - Informasi kedai: alamat, jam buka, kontak, dan tautan lokasi.
 - Tampilan responsif untuk HP dan desktop.
@@ -88,7 +88,7 @@ Penambahan fitur di luar daftar ini harus lewat keputusan scope baru.
 
 ## 9. Pertanyaan terbuka
 
-- Apakah menu cukup satu halaman, atau perlu halaman terpisah per kategori?
+- Apakah halaman Tentang dan Lokasi sebaiknya digabung?
 - Apakah QR di kedai langsung membuka halaman Menu?
 - Siapa yang akan memperbarui harga setelah website online?
 - Apakah ada domain yang diinginkan?

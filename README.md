@@ -16,6 +16,7 @@ Project ini dibangun dari nol dan **tidak memakai dokumen, desain, atau kode dar
 | Tujuan | Klien nyata (UMKM) sekaligus tugas kuliah |
 | Teknologi | HTML + CSS sebagai fondasi; JavaScript hanya jika dibutuhkan |
 | Hosting | Belum ditentukan (kandidat: Netlify, Vercel, GitHub Pages) |
+| Struktur menu | Halaman Makanan dan Minuman dipisah; `/menu` menjadi pintu masuk kategori |
 | Data menu | Satu sumber data terpusat, mudah diperbarui tanpa mengubah struktur halaman |
 
 ## Alur kerja
@@ -35,7 +36,8 @@ nawasena/
 │   ├── 00-brief.md
 │   ├── 01-content-checklist.md
 │   ├── 02-owner-interview.md
-│   └── 03-references.md
+│   ├── 03-references.md
+│   └── 04-sitemap.md
 ├── content/
 │   ├── README.md
 │   └── menu-template.csv
