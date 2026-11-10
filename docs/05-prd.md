@@ -333,6 +333,9 @@ Website dianggap siap rilis jika:
 Prototipe sudah dibuat mendahului PRD. Status di bawah adalah kondisi saat PRD versi ini
 disusun, bukan tanda bahwa requirement sudah final.
 
+Hasil audit lengkap ada di `docs/06-audit-prd.md`: 26 requirement pass, 5 partial,
+7 fail, 1 gap, dan 3 opsional. Temuan P0/P1 harus diselesaikan sebelum menambah fitur baru.
+
 | Area | Status | Catatan |
 |---|---|---|
 | Struktur 6 halaman | Ada | Perlu audit terhadap PRD |

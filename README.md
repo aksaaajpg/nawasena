@@ -27,9 +27,9 @@ Brief → Inventaris konten → Wireframe awal → PRD ringkas → Desain visual
 ```
 
 Wireframe dan prototipe hero sudah dibuat lebih dulu. PRD ringkas versi draft sekarang ada
-di `docs/05-prd.md`. Bagian target, data mitra, dan konten masih `TBD`. Prototipe akan
-diaudit terhadap PRD sebelum masuk coding final, supaya penambahan berikutnya tidak
-keluar dari scope.
+di `docs/05-prd.md`. Bagian target, data mitra, dan konten masih `TBD`. Prototipe sudah
+diaudit terhadap PRD di `docs/06-audit-prd.md`; temuan P0/P1 menjadi acuan perbaikan
+sebelum masuk coding final, supaya penambahan berikutnya tidak keluar dari scope.
 
 ## Cara melihat wireframe
 
@@ -115,7 +115,8 @@ nawasena/
 │   ├── 02-owner-interview.md
 │   ├── 03-references.md
 │   ├── 04-sitemap.md
-│   └── 05-prd.md
+│   ├── 05-prd.md
+│   └── 06-audit-prd.md
 ├── content/
 │   ├── README.md
 │   └── menu-template.csv
