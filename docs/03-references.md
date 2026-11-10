@@ -4,7 +4,21 @@ Referensi dipakai untuk **mempelajari pola**, bukan untuk disalin. Jangan mengam
 
 ---
 
-## 1. Referensi utama
+## Pilihan utama — cukup tiga
+
+| Peran | Website | Alasan memilih | Yang diambil |
+|---|---|---|---|
+| **Utama: struktur & menu** | [TUKU](https://www.tuku.coffee/id) | Kedai kopi Indonesia dengan katalog menu yang jelas, tab kategori, dan nuansa hangat | Susunan hero, tab Makanan/Minuman, grid menu, section cerita dan lokasi |
+| **Kedua: tipografi & foto** | [Blue Bottle Coffee](https://bluebottlecoffee.com) | Disiplin visual tinggi: banyak ruang kosong, hierarki teks jelas, foto produk bersih | Skala judul, spacing, cara menampilkan foto produk |
+| **Ketiga: kesederhanaan & mobile** | [% Arabica](https://arabica.coffee) | Minimal, fokus ke produk, nyaman dibuka di HP | Navigasi ringkas, penggunaan whitespace, satu fokus per layar |
+
+**Aturan:** jangan memakai lebih dari tiga referensi utama. Terlalu banyak referensi membuat desain tidak konsisten.
+
+**Jika TUKU tidak bisa dibuka:** lihat snapshot di [Wayback Machine](https://web.archive.org/web/*/tuku.coffee).
+
+---
+
+## 1. Daftar referensi
 
 | Situs | Yang diambil | Yang tidak diambil |
 |---|---|---|
@@ -68,3 +82,23 @@ Belum dipilih. Keputusan diambil setelah logo dan foto terkumpul.
 - [ ] Gaya foto (rasio, pencahayaan, latar).
 - [ ] Gaya tombol, kartu menu, dan navigasi.
 - [ ] Apakah memakai ilustrasi atau tidak.
+
+## 6. Lembar kerja referensi
+
+Isi tabel ini sebelum mendesain. Tujuannya memaksa kita menulis **apa yang diambil**, bukan sekadar "bagus".
+
+| Bagian halaman | Referensi | Yang diambil | Adaptasi untuk NAWASENA |
+|---|---|---|---|
+| Hero beranda | TUKU | Foto besar, judul singkat, satu tombol utama | Foto kedai asli, judul dan tombol sesuai identitas |
+| Menu | TUKU | Tab Makanan / Minuman | Tab yang sama, data dari `content/menu-template.csv` |
+| Kartu menu | Blue Bottle | Foto bersih, harga tidak mendominasi | Foto rasio tetap, nama + harga yang mudah dipindai |
+| Navigasi HP | % Arabica | Menu ringkas, sedikit item | Brand + tombol menu sederhana |
+| Cerita | Stumptown | Ritme teks dan foto | Cerita singkat dari pemilik, bukan karangan |
+| Lokasi | Tanamera | Alamat, jam buka, tautan Maps | Data resmi NAWASENA |
+
+**Cara mengisi:**
+
+1. Buka referensi di desktop dan HP.
+2. Screenshot hanya bagian yang relevan.
+3. Tulis alasan: "kenapa bagian ini bagus" dan "apa yang harus diubah agar cocok untuk NAWASENA".
+4. Simpan board referensi di Figma, Pinterest, atau folder pribadi — bukan di folder yang akan dipublikasikan.
