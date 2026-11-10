@@ -117,6 +117,19 @@ Paket siap kirim ada di `docs/07-owner-content-request.md`. Isinya: format
 izin publikasi, pesan WhatsApp, dan urutan pengerjaan setelah data masuk. Checklist
 lengkap tetap ada di `docs/01-content-checklist.md`.
 
+## Dokumen PRD
+
+Sumber PRD ada di `docs/05-prd.md`. Versi siap dibaca dan dikirim:
+
+- `docs/PRD-NAWASENA-v0.1.docx` — bisa diedit di Word
+- `docs/PRD-NAWASENA-v0.1.pdf` — siap dibagikan
+
+Buat ulang keduanya setelah PRD berubah:
+
+```sh
+python3 scripts/export-prd.py
+```
+
 ## Struktur folder
 
 ```text
@@ -144,12 +157,15 @@ nawasena/
 │   ├── 04-sitemap.md
 │   ├── 05-prd.md
 │   ├── 06-audit-prd.md
-│   └── 07-owner-content-request.md
+│   ├── 07-owner-content-request.md
+│   ├── PRD-NAWASENA-v0.1.docx
+│   └── PRD-NAWASENA-v0.1.pdf
 ├── content/
 │   ├── README.md
 │   └── menu.csv
 ├── scripts/
-│   └── build-menu.mjs
+│   ├── build-menu.mjs
+│   └── export-prd.py
 └── assets/
     ├── logo/
     ├── images/
