@@ -5,7 +5,7 @@ Project ini dibangun dari nol dan **tidak memakai dokumen, desain, atau kode dar
 
 ## Status
 
-**Fase 1 — Wireframe HTML/CSS.** Semua halaman utama sudah bisa dibuka di browser.
+**Fase 1 — Wireframe HTML/CSS + mega menu.** Semua halaman utama sudah bisa dibuka di browser.
 Konten, foto, logo, warna, dan font masih placeholder.
 
 ## Keputusan awal
@@ -52,6 +52,23 @@ path absolut (`/css/style.css`), jadi harus lewat server lokal.
 | `/tentang/` | Tentang |
 | `/lokasi/` | Lokasi |
 
+## Navbar dan media
+
+Navbar memakai pola mega menu:
+
+- **Desktop:** arahkan kursor atau klik **Menu** untuk membuka panel di bawah header.
+  Panel berisi tautan Makanan, Minuman, dan area foto/video.
+- **Mobile:** tombol bulat di kanan membuka menu layar penuh, lengkap dengan media di bawah.
+
+Area media memakai elemen `<video>` dengan poster contoh. Untuk memakai video asli:
+
+1. Taruh file `nawasena-loop.mp4` di `assets/video/`.
+2. Tambahkan atribut `autoplay muted loop playsinline` pada `<video>`.
+3. Ganti poster dengan frame pertama video.
+
+Kalau hanya ingin memakai foto, ganti elemen `<video>` dengan `<img>` — panduan ada di
+`assets/video/README.md`.
+
 ## Struktur folder
 
 ```text
@@ -83,7 +100,8 @@ nawasena/
 └── assets/
     ├── logo/
     ├── images/
-    └── fonts/
+    ├── fonts/
+    └── video/
 ```
 
 Header dan footer masih ditulis ulang di setiap halaman. Untuk versi final, bagian ini bisa
@@ -93,6 +111,7 @@ dirapikan dengan build step atau komponen agar tidak perlu mengubah banyak file 
 
 - Logo — masih berupa wordmark teks.
 - Foto — masih kotak gradien dengan label.
+- Video navbar — masih poster contoh; file video belum ada.
 - Nama menu dan harga — masih "Nama menu" dan "Harga menyusul".
 - Alamat, jam buka, dan kontak — masih "Menyusul".
 - Warna dan font — masih sementara.

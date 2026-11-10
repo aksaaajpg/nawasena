@@ -28,13 +28,15 @@
 **Desktop:**
 
 ```text
-Beranda · Menu · Tentang · Lokasi
+Logo · Menu (mega menu) · Tentang · Lokasi · Lihat Menu
 ```
 
 **Mobile:**
 
-- Logo + tombol menu (hamburger).
+- Logo + tombol menu bulat.
+- Tombol membuka menu layar penuh: Beranda, Makanan, Minuman, Tentang, Lokasi.
 - Di halaman kategori, ada switcher `Makanan | Minuman` yang selalu terlihat.
+- Mega menu memiliki area foto/video suasana kedai.
 
 **Footer:**
 

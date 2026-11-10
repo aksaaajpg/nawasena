@@ -12,18 +12,72 @@
 
   <div class="wireframe-bar">Wireframe · Konten, foto, dan warna masih contoh</div>
 
-  <header class="site-header">
+  <header class="site-header" data-header>
     <div class="container header-inner">
       <a class="brand" href="/">NAWASENA</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        Menu
-      </button>
+
       <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
-        <a href="/">Beranda</a>
-        <a href="/menu/" aria-current="page">Menu</a>
-        <a href="/tentang/">Tentang</a>
-        <a href="/lokasi/">Lokasi</a>
+        <button class="nav-link nav-link--menu is-active" aria-haspopup="true" type="button" data-mega-toggle aria-expanded="false" aria-controls="mega-menu">
+          Menu
+          <span class="nav-chevron" aria-hidden="true"></span>
+        </button>
+        <a class="nav-link" href="/tentang/">Tentang</a>
+        <a class="nav-link" href="/lokasi/">Lokasi</a>
       </nav>
+
+      <a class="header-cta" href="/menu/">Lihat Menu</a>
+
+      <button class="nav-toggle" type="button" data-mega-toggle aria-expanded="false" aria-controls="mega-menu" aria-label="Buka menu">
+        <span class="nav-toggle__line"></span>
+        <span class="nav-toggle__line"></span>
+      </button>
+    </div>
+
+    <div class="mega-menu" id="mega-menu" hidden>
+      <div class="container mega-menu__inner">
+        <div class="mega-menu__top">
+          <span class="brand">NAWASENA</span>
+          <button class="mega-close" type="button" data-mega-close aria-label="Tutup menu">&times;</button>
+        </div>
+
+        <div class="mega-menu__panel">
+          <p class="eyebrow">Kategori</p>
+
+          <a class="mega-link" href="/menu/makanan/">
+            <span class="mega-link__title">Makanan</span>
+            <span class="mega-link__desc">Camilan dan porsi makan</span>
+          </a>
+
+          <a class="mega-link mega-link--last" href="/menu/minuman/">
+            <span class="mega-link__title">Minuman</span>
+            <span class="mega-link__desc">Kopi, teh, dan minuman dingin</span>
+          </a>
+
+          <a class="text-link mega-menu__all" href="/menu/">Lihat semua menu &rarr;</a>
+
+          <nav class="mega-menu__mobile-links" aria-label="Navigasi tambahan">
+            <a href="/">Beranda</a>
+            <a href="/tentang/">Tentang</a>
+            <a href="/lokasi/">Lokasi</a>
+          </nav>
+        </div>
+
+        <div class="mega-menu__feature">
+          <div class="mega-media">
+            <!-- Ganti poster dan tambahkan video asli di assets/video/.
+                 Setelah file tersedia, tambahkan atribut autoplay muted loop playsinline. -->
+            <video class="mega-media__video" poster="/assets/images/mega-poster.jpg" preload="none" muted playsinline aria-label="Media suasana NAWASENA (contoh)">
+              <!-- Setelah video tersedia, tambahkan:
+                   <source src="/assets/video/nawasena-loop.mp4" type="video/mp4"> -->
+              Browser tidak mendukung video.
+            </video>
+            <span class="mega-media__tag">Foto / video</span>
+          </div>
+          <p class="mega-media__caption">
+            Panel ini bisa menampilkan foto atau video suasana kedai. Media asli menyusul.
+          </p>
+        </div>
+      </div>
     </div>
   </header>
 
