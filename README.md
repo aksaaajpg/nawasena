@@ -54,11 +54,13 @@ path absolut (`/css/style.css`), jadi harus lewat server lokal.
 
 ## Navbar dan media
 
-Navbar memakai pola mega menu:
+Navbar memakai pola lebar ala Kopi Ketje: logo di kiri, tautan tersusun horizontal
+sampai tepi kanan, dan bar membentang penuh tanpa kotak container.
 
-- **Desktop:** arahkan kursor atau klik **Menu** untuk membuka panel di bawah header.
-  Panel berisi tautan Makanan, Minuman, dan area foto/video.
-- **Mobile:** tombol bulat di kanan membuka menu layar penuh, lengkap dengan media di bawah.
+- **Desktop:** arahkan kursor atau klik **Menu** untuk membuka panel lebar di bawah header.
+  Panel berisi tautan Makanan, Minuman, dan tiga kartu media (satu video, dua foto).
+- **Mobile:** tombol bulat di kanan membuka menu layar penuh, lengkap dengan media
+  yang bisa digeser menyamping.
 
 Area media memakai elemen `<video>` dengan poster contoh. Untuk memakai video asli:
 

@@ -10,22 +10,25 @@
 <body data-page="makanan">
   <a class="skip-link" href="#main">Lewati ke konten</a>
 
-  <div class="wireframe-bar">Wireframe · Konten, foto, dan warna masih contoh</div>
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <p>Katalog menu NAWASENA &middot; Konten dan foto masih contoh</p>
+    </div>
+  </div>
 
   <header class="site-header" data-header>
-    <div class="container header-inner">
+    <div class="header-inner">
       <a class="brand" href="/">NAWASENA</a>
 
       <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
-        <button class="nav-link nav-link--menu is-active" aria-haspopup="true" type="button" data-mega-toggle aria-expanded="false" aria-controls="mega-menu">
+        <a class="nav-link" href="/">Beranda</a>
+        <button class="nav-link nav-link--menu is-active" type="button" data-mega-toggle aria-expanded="false" aria-controls="mega-menu">
           Menu
           <span class="nav-chevron" aria-hidden="true"></span>
         </button>
         <a class="nav-link" href="/tentang/">Tentang</a>
         <a class="nav-link" href="/lokasi/">Lokasi</a>
       </nav>
-
-      <a class="header-cta" href="/menu/">Lihat Menu</a>
 
       <button class="nav-toggle" type="button" data-mega-toggle aria-expanded="false" aria-controls="mega-menu" aria-label="Buka menu">
         <span class="nav-toggle__line"></span>
@@ -34,7 +37,7 @@
     </div>
 
     <div class="mega-menu" id="mega-menu" hidden>
-      <div class="container mega-menu__inner">
+      <div class="mega-menu__inner">
         <div class="mega-menu__top">
           <span class="brand">NAWASENA</span>
           <button class="mega-close" type="button" data-mega-close aria-label="Tutup menu">&times;</button>
@@ -63,19 +66,29 @@
         </div>
 
         <div class="mega-menu__feature">
-          <div class="mega-media">
-            <!-- Ganti poster dan tambahkan video asli di assets/video/.
-                 Setelah file tersedia, tambahkan atribut autoplay muted loop playsinline. -->
-            <video class="mega-media__video" poster="/assets/images/mega-poster.jpg" preload="none" muted playsinline aria-label="Media suasana NAWASENA (contoh)">
-              <!-- Setelah video tersedia, tambahkan:
-                   <source src="/assets/video/nawasena-loop.mp4" type="video/mp4"> -->
-              Browser tidak mendukung video.
-            </video>
-            <span class="mega-media__tag">Foto / video</span>
+          <div class="mega-menu__media" aria-label="Contoh foto dan video suasana kedai">
+            <figure class="mega-media">
+              <!-- Setelah video tersedia, tambahkan atribut autoplay muted loop playsinline
+                   dan aktifkan kembali baris <source> di bawah. -->
+              <video class="mega-media__video" poster="/assets/images/mega-poster.jpg" preload="none" muted playsinline aria-label="Contoh video suasana NAWASENA">
+                <!-- Setelah video tersedia, tambahkan:
+                     <source src="/assets/video/nawasena-loop.mp4" type="video/mp4"> -->
+                Browser tidak mendukung video.
+              </video>
+              <figcaption class="mega-media__tag">Video</figcaption>
+            </figure>
+
+            <figure class="mega-media">
+              <img class="mega-media__img" src="/assets/images/mega-foto-1.jpg" alt="Contoh foto suasana kedai" loading="lazy">
+              <figcaption class="mega-media__tag">Foto</figcaption>
+            </figure>
+
+            <figure class="mega-media">
+              <img class="mega-media__img" src="/assets/images/mega-foto-2.jpg" alt="Contoh foto menu" loading="lazy">
+              <figcaption class="mega-media__tag">Foto</figcaption>
+            </figure>
           </div>
-          <p class="mega-media__caption">
-            Panel ini bisa menampilkan foto atau video suasana kedai. Media asli menyusul.
-          </p>
+          <p class="mega-media__caption">Area ini siap menampilkan foto dan video suasana kedai. Media asli menyusul.</p>
         </div>
       </div>
     </div>

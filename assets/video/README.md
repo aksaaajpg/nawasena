@@ -37,7 +37,7 @@ Ganti poster dengan frame pertama video agar tidak ada kedipan saat video dimuat
 Ganti elemen `<video>...</video>` dengan:
 
 ```html
-<img class="mega-media__video" src="/assets/images/foto-suasana.jpg" alt="Suasana NAWASENA">
+<img class="mega-media__img" src="/assets/images/foto-suasana.jpg" alt="Suasana NAWASENA">
 ```
 
 Layout tidak perlu diubah.

@@ -28,15 +28,17 @@
 **Desktop:**
 
 ```text
-Logo · Menu (mega menu) · Tentang · Lokasi · Lihat Menu
+Logo · Beranda · Menu (mega menu) · Tentang · Lokasi
 ```
+
+Navbar membentang penuh dari tepi kiri ke tepi kanan tanpa container.
 
 **Mobile:**
 
 - Logo + tombol menu bulat.
 - Tombol membuka menu layar penuh: Beranda, Makanan, Minuman, Tentang, Lokasi.
 - Di halaman kategori, ada switcher `Makanan | Minuman` yang selalu terlihat.
-- Mega menu memiliki area foto/video suasana kedai.
+- Mega menu memiliki tiga kartu media: satu video dan dua foto suasana kedai.
 
 **Footer:**
 
