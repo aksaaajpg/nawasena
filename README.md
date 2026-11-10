@@ -5,8 +5,10 @@ Project ini dibangun dari nol dan **tidak memakai dokumen, desain, atau kode dar
 
 ## Status
 
-**Fase 1 — Wireframe HTML/CSS + hero slider + mega menu.** Semua halaman utama sudah bisa
-dibuka di browser. Konten, foto, video, logo, warna, dan font masih placeholder.
+**Fase 2 — audit PRD dan perbaikan Tahap A.** Semua halaman utama sudah bisa dibuka.
+Pipeline data menu dari CSV ke HTML statis sudah siap, aksesibilitas dasar sudah
+diperbaiki, dan halaman kategori menampilkan empty state sampai data resmi masuk.
+Konten, foto, video, logo, warna, dan font masih placeholder.
 
 ## Keputusan awal
 
@@ -90,6 +92,22 @@ Area media memakai elemen `<video>` dengan poster contoh. Untuk memakai video as
 Kalau hanya ingin memakai foto, ganti elemen `<video>` dengan `<img>` — panduan ada di
 `assets/video/README.md`.
 
+## Data menu
+
+Menu Makanan dan Minuman dibangun dari satu file: `content/menu.csv`. Format kolom,
+contoh pengisian, dan aturan foto ada di `content/README.md`.
+
+```sh
+node scripts/build-menu.mjs            # tulis kartu ke halaman
+node scripts/build-menu.mjs --check    # pastikan halaman sinkron dengan CSV
+node scripts/build-menu.mjs --strict   # gate rilis: foto wajib ada
+```
+
+Script hanya mengganti isi di antara marker `BEGIN MENU` dan `END MENU`; bagian lain
+halaman tetap diedit manual. Jika CSV belum berisi item, halaman menampilkan empty state
+yang jelas, bukan menu contoh. Kolom `harga` diisi angka (`15000`) dan script menulisnya
+sebagai `Rp15.000`.
+
 ## Struktur folder
 
 ```text
@@ -119,7 +137,9 @@ nawasena/
 │   └── 06-audit-prd.md
 ├── content/
 │   ├── README.md
-│   └── menu-template.csv
+│   └── menu.csv
+├── scripts/
+│   └── build-menu.mjs
 └── assets/
     ├── logo/
     ├── images/
@@ -127,15 +147,19 @@ nawasena/
     └── video/
 ```
 
-Header dan footer masih ditulis ulang di setiap halaman. Untuk versi final, bagian ini bisa
-dirapikan dengan build step atau komponen agar tidak perlu mengubah banyak file sekaligus.
+Header dan footer masih ditulis ulang di setiap halaman. Daftar menu sudah dipisahkan
+dari halaman: sumbernya `content/menu.csv`, lalu `scripts/build-menu.mjs` menulis kartu
+statis ke dua halaman kategori.
 
 ## Yang masih placeholder
 
 - Logo — masih berupa wordmark teks.
 - Foto — masih gradien abstrak dengan label "Contoh foto".
 - Video — masih poster contoh; file video belum ada.
-- Nama menu dan harga — masih "Nama menu" dan "Harga menyusul".
+- Nama menu dan harga — halaman kategori menampilkan empty state sampai
+  `content/menu.csv` diisi.
+- Foto menu — placeholder “Foto menyusul” hanya muncul jika item sudah ada tetapi
+  fotonya belum tersedia.
 - Alamat, jam buka, dan kontak — masih "Menyusul".
 - Warna dan font — masih sementara.
 - Teks cerita dan deskripsi kategori — masih contoh.
@@ -145,7 +169,8 @@ dirapikan dengan build step atau komponen agar tidak perlu mengubah banyak file 
 1. Lihat wireframe dan tandai bagian yang ingin diubah.
 2. Isi `docs/00-brief.md` — bagian bertanda `TBD`.
 3. Wawancara pemilik NAWASENA memakai `docs/02-owner-interview.md`.
-4. Lengkapi `docs/01-content-checklist.md` dan `content/menu-template.csv`.
-5. Pilih arah visual dari `docs/03-references.md`.
-6. Ganti placeholder dengan data dan foto resmi.
-7. Uji di HP, tablet, dan desktop sebelum deploy.
+4. Lengkapi `docs/01-content-checklist.md` dan `content/menu.csv`.
+5. Jalankan `node scripts/build-menu.mjs` setelah CSV diisi.
+6. Pilih arah visual dari `docs/03-references.md`.
+7. Ganti placeholder dengan data dan foto resmi.
+8. Uji di HP, tablet, dan desktop sebelum deploy.

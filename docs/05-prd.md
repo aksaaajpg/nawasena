@@ -311,7 +311,7 @@ Website dianggap siap rilis jika:
 - Pemilik memberi izin publikasi foto dan informasi kontak.
 - Hanya ada dua kategori: Makanan dan Minuman.
 - Bahasa Indonesia saja.
-- Tidak ada CMS; pembaruan menu dilakukan manual lewat data/HTML.
+- Tidak ada CMS; pembaruan menu dilakukan lewat `content/menu.csv` lalu build script.
 - Video adalah bagian desain yang diminta, tetapi ketersediaan file bergantung pemilik.
   Jika belum ada, hero memakai foto atau poster sampai aset masuk.
 - Pembayaran dan reservasi tetap dilakukan di luar website.
@@ -333,18 +333,19 @@ Website dianggap siap rilis jika:
 Prototipe sudah dibuat mendahului PRD. Status di bawah adalah kondisi saat PRD versi ini
 disusun, bukan tanda bahwa requirement sudah final.
 
-Hasil audit lengkap ada di `docs/06-audit-prd.md`: 26 requirement pass, 5 partial,
-7 fail, 1 gap, dan 3 opsional. Temuan P0/P1 harus diselesaikan sebelum menambah fitur baru.
+Hasil audit lengkap ada di `docs/06-audit-prd.md`. Setelah perbaikan Tahap A:
+29 requirement pass, 4 partial, 6 fail, 0 gap, dan 3 opsional. Temuan P0/P1 harus
+diselesaikan sebelum menambah fitur baru.
 
 | Area | Status | Catatan |
 |---|---|---|
-| Struktur 6 halaman | Ada | Perlu audit terhadap PRD |
-| Navbar + mega menu | Ada | Perlu uji keyboard dan mobile |
+| Struktur 6 halaman | Ada | Sudah diaudit; temuan Tahap A diperbaiki |
+| Navbar + mega menu | Ada | Focus trap mobile ada; belum diuji di perangkat |
 | Hero slideshow | Ada | Foto masih placeholder; video baru poster |
-| Halaman menu | Ada | Data menu masih contoh |
+| Halaman menu | Ada | Dibangun dari `content/menu.csv`; data resmi belum ada |
 | Tentang dan Lokasi | Ada | Konten masih `TBD` |
 | Responsif | Sebagian | Perlu uji di perangkat asli |
-| Aksesibilitas | Sebagian | Perlu audit menyeluruh |
+| Aksesibilitas | Sebagian | Perbaikan Tahap A selesai; belum diuji browser |
 | Konten asli | Belum | Menunggu pemilik |
 | Deploy | Belum | Hosting belum ditentukan |
 
@@ -352,9 +353,9 @@ Hasil audit lengkap ada di `docs/06-audit-prd.md`: 26 requirement pass, 5 partia
 
 1. Review PRD ini bersama pemilik dan dosen.
 2. Isi bagian `TBD` di brief dan PRD.
-3. Lengkapi checklist konten.
-4. Audit prototipe terhadap requirement di dokumen ini.
-5. Perbaiki penyimpangan sebelum menambah fitur baru.
+3. Lengkapi checklist konten dan `content/menu.csv`.
+4. Jalankan `node scripts/build-menu.mjs` setelah data menu masuk.
+5. Perbaiki temuan P0/P1 yang tersisa: konten, video, footer, dan QA.
 6. Ganti placeholder dengan data dan aset asli.
 7. Uji di HP, tablet, dan desktop.
 8. Deploy.

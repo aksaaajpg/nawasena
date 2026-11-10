@@ -112,7 +112,7 @@ Isi tabel ini sebelum mendesain. Tujuannya memaksa kita menulis **apa yang diamb
 | Bagian halaman | Referensi | Yang diambil | Adaptasi untuk NAWASENA |
 |---|---|---|---|
 | Hero beranda | TUKU | Foto besar, judul singkat, satu tombol utama | Foto kedai asli, judul dan tombol sesuai identitas |
-| Menu | Kopi Ketje | Tab kategori + daftar produk | Tab Makanan / Minuman, data dari `content/menu-template.csv` |
+| Menu | Kopi Ketje | Tab kategori + daftar produk | Tab Makanan / Minuman, data dari `content/menu.csv` |
 | Kartu menu | Blue Bottle | Foto bersih, harga tidak mendominasi | Foto rasio tetap, nama + harga yang mudah dipindai |
 | Navigasi HP | % Arabica | Menu ringkas, sedikit item | Brand + tombol menu sederhana |
 | Cerita | Kopi Ketje | Cerita brand, visi/misi, foto | Cerita singkat dari pemilik, bukan karangan |

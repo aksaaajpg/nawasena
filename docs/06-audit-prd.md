@@ -2,8 +2,9 @@
 
 **Tanggal:** 10 November 2026
 **Acuan:** `docs/05-prd.md` versi 0.1
-**Cakupan:** 6 halaman, CSS, JavaScript, struktur konten, dan aksesibilitas dasar
-**Status:** Audit selesai. Perbaikan Tahap A sudah dikerjakan, kecuali A-03 yang menunggu keputusan sumber data menu.
+**Cakupan:** 6 halaman, CSS, JavaScript, build menu, struktur konten, dan aksesibilitas dasar
+**Status:** Audit selesai. Perbaikan Tahap A sudah dikerjakan, termasuk sumber data menu
+(A-03) dan empty state kategori (A-14).
 
 ## 1. Ringkasan
 
@@ -11,32 +12,35 @@ Prototipe sudah cukup dekat dengan struktur dan alur yang diminta PRD. Navigasi,
 hero slideshow, halaman kategori terpisah, dan layout responsif sudah ada. Semua rute
 utama mengembalikan HTTP 200 dan tidak ada tautan internal yang rusak.
 
-Namun prototipe **belum siap rilis**. Penyebab utamanya:
+Setelah Tahap A, struktur dan aksesibilitas dasar sudah lebih rapi. Yang masih menahan rilis:
 
 1. Konten dan aset asli belum ada.
-2. Beberapa requirement aksesibilitas dan interaksi belum terpenuhi.
-3. Data menu masih ditulis manual dan belum punya satu sumber data.
-4. Ada bagian contoh di Beranda yang seharusnya belum tampil sebelum diputuskan pemilik.
+2. Menu resmi belum ada; halaman kategori menampilkan empty state.
+3. Bukti QA browser dan perangkat belum ada.
 
 ### Skor requirement fungsional
 
 | Status | Jumlah | Arti |
 |---|---:|---|
-| Pass | 26 | Sesuai PRD |
-| Partial | 5 | Ada, tetapi belum lengkap |
-| Fail | 7 | Belum sesuai |
-| Gap | 1 | Belum diimplementasikan |
+| Pass | 29 | Sesuai PRD |
+| Partial | 4 | Ada, tetapi belum lengkap |
+| Fail | 6 | Belum sesuai |
+| Gap | 0 | Belum diimplementasikan |
 | Opsional | 3 | Boleh menunggu |
 | **Total** | **42** | |
+
+Angka saat audit awal: 26 pass, 5 partial, 7 fail, 1 gap, 3 opsional.
 
 ### Skor non-functional requirements
 
 | Status | Jumlah |
 |---|---:|
-| Pass | 2 |
+| Pass | 3 |
 | Partial | 4 |
-| Fail | 2 |
+| Fail | 1 |
 | **Total** | **8** |
+
+Angka saat audit awal: 2 pass, 4 partial, 2 fail.
 
 ## 2. Metode dan batas audit
 
@@ -46,6 +50,7 @@ Yang sudah dilakukan:
 - Memeriksa 6 file HTML, `css/style.css`, dan `js/main.js`.
 - Memeriksa nesting HTML, tautan internal, ID duplikat, heading, alt text, dan metadata.
 - Menjalankan `node --check js/main.js`.
+- Menjalankan build menu dari CSV dan memeriksa hasilnya dengan `--check`.
 - Memeriksa keseimbangan kurung CSS.
 - Menguji semua rute dan aset utama lewat HTTP.
 - Menghitung kontras beberapa pasangan warna utama.
@@ -71,12 +76,14 @@ Karena itu, temuan visual di bawah adalah temuan tingkat kode, bukan hasil rende
 - Semua `<img>` punya atribut `alt`.
 - Navbar lebar dengan logo kiri dan tautan kanan sudah ada.
 - Mega menu berisi Makanan, Minuman, dan tiga kartu media.
-- Menu mobile layar penuh sudah ada.
+- Menu mobile layar penuh dengan dialog, focus trap, dan `inert`.
 - Hero Beranda: full-bleed, 2 foto + slot video, autoplay 6 detik, panah, titik,
   tombol jeda, swipe, dan dukungan `prefers-reduced-motion`.
 - Header Beranda transparan di atas hero dan berubah krem setelah scroll.
+- Target titik slide 44×44 px dan pinch zoom tidak diblokir di hero.
 - Halaman Makanan dan Minuman terpisah, dengan switcher kategori.
-- Kartu menu sudah punya struktur foto, nama, deskripsi, dan harga.
+- Daftar menu dibangun dari `content/menu.csv` menjadi HTML statis.
+- Halaman kategori menampilkan empty state saat belum ada item.
 - Tidak ada tombol beli, keranjang, checkout, login, atau reservasi.
 - Tidak ada library eksternal atau pelacakan.
 - Kontras teks utama berada di atas 4.5:1 pada pasangan warna yang diuji.
@@ -91,9 +98,9 @@ Severity:
   atau kepercayaan pengguna.
 - **P2** — sebaiknya diperbaiki; polish, SEO, atau ketahanan jangka panjang.
 
-**Status Tahap A (10 November 2026):** A-04, A-05, A-06, A-07, A-08, A-10,
-A-13, A-17, A-18, A-19, dan A-20 sudah diperbaiki di kode. A-03 masih menunggu
-keputusan sumber data menu. Temuan lainnya tetap terbuka.
+**Status Tahap A (10 November 2026):** A-03, A-04, A-05, A-06, A-07, A-08, A-10,
+A-13, A-14, A-17, A-18, A-19, dan A-20 sudah diperbaiki di kode. Temuan lainnya
+tetap terbuka.
 
 ### A-01 — Konten dan aset asli belum ada
 
@@ -101,8 +108,7 @@ keputusan sumber data menu. Temuan lainnya tetap terbuka.
 **Requirement:** FR-C03, FR-C04, FR-T01, FR-T02, FR-L01–L04, NFR-07
 **Bukti:**
 
-- `menu/makanan/index.html:124` — “Nama menu”
-- `menu/makanan/index.html:126` — “Harga menyusul”
+- `menu/makanan/index.html` dan `menu/minuman/index.html` — empty state; belum ada item resmi.
 - `tentang/index.html:113` — “Bagian cerita”
 - `lokasi/index.html:111` — “Menyusul”
 - Semua foto masih placeholder gradien.
@@ -111,8 +117,8 @@ keputusan sumber data menu. Temuan lainnya tetap terbuka.
 melihat menu dan informasi karangan atau kosong.
 
 **Tindakan:** Kumpulkan data dari pemilik memakai `docs/01-content-checklist.md` dan
-`content/menu-template.csv`. Jangan mengisi dengan data karangan. Ganti placeholder
-setelah data diverifikasi.
+`content/menu.csv`. Jangan mengisi dengan data karangan. Setelah data diverifikasi,
+jalankan `node scripts/build-menu.mjs` untuk mengisi halaman kategori.
 
 ### A-02 — File video belum ada
 
@@ -135,7 +141,9 @@ pertama. Jika video tidak tersedia, putuskan apakah slide video dihapus atau PRD
 
 **Severity:** P1
 **Requirement:** NFR-07
-**Bukti:**
+**Status:** Selesai — build script CSV → HTML statis.
+
+**Bukti saat audit:**
 
 - `menu/makanan/index.html:118–184` — 6 kartu ditulis manual.
 - `menu/minuman/index.html:118–184` — 6 kartu ditulis manual.
@@ -145,15 +153,17 @@ pertama. Jika video tidak tersedia, putuskan apakah slide video dihapus atau PRD
 **Dampak:** Perubahan harga atau item harus diedit di beberapa tempat. Risiko data
 tidak konsisten tinggi.
 
-**Tindakan:** Pilih salah satu:
+**Keputusan:** Opsi build script dari CSV, karena menghasilkan HTML statis tanpa
+ketergantungan JavaScript saat halaman dibuka.
 
-1. **Build script** dari CSV/JSON menjadi HTML statis — paling aman untuk SEO dan
-   tanpa JavaScript saat dibuka.
-2. **JSON + JavaScript render** — lebih sederhana, tetapi menu bergantung pada JS.
-3. **Tetap HTML manual** — paling sederhana, tetapi tidak memenuhi NFR-07 dengan baik.
+**Implementasi:**
 
-Rekomendasi: opsi 1 untuk proyek kuliah, karena menunjukkan pemisahan data dan tampilan
-tanpa mengorbankan HTML statis.
+- `content/menu.csv` menjadi satu sumber data menu.
+- `scripts/build-menu.mjs` memvalidasi CSV, memformat harga `Rp15.000`, dan menulis
+  kartu ke kedua halaman kategori di antara marker `BEGIN MENU` dan `END MENU`.
+- `--check` memeriksa apakah halaman sudah sinkron dengan CSV.
+- `--strict` menjadi gate rilis: gagal jika foto belum ada atau kategori kosong.
+- Tanpa data, halaman menampilkan empty state; tidak ada menu contoh yang ikut terbit.
 
 ### A-04 — Bagian menu contoh di Beranda melanggar FR-H11
 
@@ -225,13 +235,14 @@ atau ubah judul kartu menjadi `h2`.
 
 **Severity:** P0 (konten)
 **Requirement:** FR-C04
-**Bukti:** `menu/makanan/index.html:126` dan `menu/minuman/index.html:126` —
-“Harga menyusul”.
+**Bukti:** Halaman kategori belum menampilkan harga karena data resmi belum ada.
+**Status:** Sebagian — script sudah memformat harga sebagai `Rp15.000`; data harga
+resmi masih menunggu pemilik.
 
 **Dampak:** Tidak ada harga yang bisa dibaca pengunjung.
 
-**Tindakan:** Setelah harga resmi tersedia, tulis dengan format `Rp15.000` tanpa spasi
-setelah `Rp`. Buat aturan format di satu tempat agar konsisten.
+**Tindakan:** Setelah harga resmi tersedia, isi kolom `harga` di `content/menu.csv`
+dengan angka (misalnya `15000`) lalu jalankan build. Jangan menulis harga manual di HTML.
 
 ### A-10 — `aria-current` belum ada di tombol Menu
 
@@ -267,12 +278,13 @@ Instagram, dan tautan Maps. Jangan mengarang tautan.
 
 - `index.html:127` — “Tidak ada pemesanan online di versi ini.”
 - `menu/index.html:134–137` — “Catatan wireframe…”
-- `menu/makanan/index.html:186–189` — “Data menu masih placeholder…”
 - `tentang/index.html:130–132, 156–159` — “Contoh struktur”, “Catatan wireframe…”
 - `lokasi/index.html:127–130, 140–143` — catatan wireframe.
 
 **Dampak:** Bahasa internal proyek terlihat oleh pengunjung. Ini mengurangi kesan
 profesional dan tidak boleh ikut terbit.
+
+**Status:** Sebagian — copy menu sudah dihapus; Tentang dan Lokasi masih placeholder.
 
 **Tindakan:** Ganti dengan copy final yang berasal dari pemilik. Catatan internal
 dipindahkan ke dokumen, bukan ke halaman publik.
@@ -294,8 +306,10 @@ bisa diklik untuk play/pause dengan kontrol yang jelas.
 
 **Severity:** P2
 **Requirement:** FR-C07
-**Bukti:** `menu/makanan/index.html:118–184` dan `menu/minuman/index.html:118–184`
-selalu menampilkan kartu. Tidak ada elemen pesan kosong.
+**Status:** Selesai — empty state dihasilkan oleh build script saat kategori kosong.
+
+**Bukti saat audit:** `menu/makanan/index.html:118–184` dan
+`menu/minuman/index.html:118–184` selalu menampilkan kartu. Tidak ada elemen pesan kosong.
 
 **Dampak:** Jika nanti data kategori kosong, grid akan tampak rusak atau tidak jelas.
 
@@ -422,11 +436,11 @@ Keterangan: **P** pass, **S** partial, **F** fail, **G** gap, **O** opsional.
 |---|---|---|
 | FR-C01 | P | Hero, judul, deskripsi ada |
 | FR-C02 | P | Switcher dengan `aria-current` |
-| FR-C03 | S | Field lengkap, isinya placeholder |
-| FR-C04 | F | Harga belum format `Rp15.000` |
-| FR-C05 | P | Semua kartu tampil, tanpa Load More |
+| FR-C03 | S | Struktur kartu siap; isi menunggu `content/menu.csv` |
+| FR-C04 | F | Script memformat `Rp15.000`; harga resmi belum ada |
+| FR-C05 | P | Semua item CSV tampil, tanpa Load More |
 | FR-C06 | P | Tidak ada CTA pembelian |
-| FR-C07 | G | Empty state belum ada |
+| FR-C07 | P | Empty state muncul saat kategori kosong |
 | FR-C08 | P | Tautan ke kategori lain |
 
 ### Tentang
@@ -459,7 +473,7 @@ Keterangan: **P** pass, **S** partial, **F** fail, **G** gap, **O** opsional.
 | NFR-04 | S | Title/meta ada; heading sudah rapi, SEO sosial belum |
 | NFR-05 | P | HTML + CSS + JS tanpa library berat |
 | NFR-06 | F | Belum deploy |
-| NFR-07 | F | Menu masih hardcoded; sumber data menunggu keputusan A-03 |
+| NFR-07 | P | Menu dibangun dari `content/menu.csv` menjadi HTML statis |
 | NFR-08 | P | Tidak ada form/pelacakan |
 
 ## 6. Acceptance criteria
@@ -467,10 +481,11 @@ Keterangan: **P** pass, **S** partial, **F** fail, **G** gap, **O** opsional.
 | Kriteria | Status |
 |---|---|
 | Enam halaman HTTP 200 tanpa 404 | Lulus |
-| Tidak ada teks placeholder | Belum |
+| Halaman menu sinkron dengan `content/menu.csv` | Lulus (`--check`) |
+| Tidak ada teks placeholder | Belum; Tentang/Lokasi masih placeholder |
 | Semua item punya nama, harga, foto resmi | Belum |
-| Harga format konsisten | Belum |
-| Navigasi keyboard desktop/mobile | Sebagian; focus trap mobile sudah diperbaiki, belum diuji browser |
+| Harga format konsisten | Belum; script siap, data harga belum ada |
+| Navigasi keyboard desktop/mobile | Sebagian; focus trap sudah ada, belum diuji browser |
 | Mega menu bisa ditutup Escape dan klik luar | Lulus |
 | Hero autoplay, jeda, reduced motion | Lulus; video masih poster |
 | Tidak ada overflow di 360 px | Belum diuji |
@@ -515,11 +530,13 @@ Keterangan: **P** pass, **S** partial, **F** fail, **G** gap, **O** opsional.
 | 9 | Tambahkan fallback `100vh` (A-18) | Selesai |
 | 10 | Pindahkan inline style ke CSS (A-19) | Selesai |
 | 11 | Tambahkan `role="group"` pada media mega menu (A-20) | Selesai |
-| 12 | Putuskan dan kerjakan sumber data menu (A-03) | Menunggu keputusan |
+| 12 | Putuskan dan kerjakan sumber data menu (A-03) | Selesai — `scripts/build-menu.mjs` |
 
-Validasi Tahap A: `node --check js/main.js` lulus, kurung CSS seimbang (232/232),
-tidak ada `style=` atau ikon play tersisa, semua rute dan aset utama HTTP 200,
-tidak ada tautan internal rusak, tidak ada ID duplikat, dan tidak ada lompatan heading.
+Validasi Tahap A: `node --check js/main.js` dan `node --check scripts/build-menu.mjs`
+lulus, `node scripts/build-menu.mjs --check` melaporkan halaman sinkron, kurung CSS
+seimbang (235/235), tidak ada `style=` atau ikon play tersisa, semua rute dan aset utama
+HTTP 200, tidak ada tautan internal rusak, tidak ada ID duplikat, dan tidak ada lompatan
+heading. Empty state kategori juga sudah aktif (A-14).
 
 ### Tahap B — setelah konten dari pemilik masuk
 
@@ -543,15 +560,17 @@ tidak ada tautan internal rusak, tidak ada ID duplikat, dan tidak ada lompatan h
 1. **Video:** tetap tampil sebagai poster sampai video ada, atau hapus slide video dulu?
 2. ~~**Menu unggulan:** sembunyikan section Beranda sekarang, atau tunggu pemilik?~~
    Sudah diputuskan: section dihapus sampai ada menu unggulan asli.
-3. **Sumber data menu:** build script dari CSV, JSON + JS, atau tetap HTML manual?
+3. ~~**Sumber data menu:** build script dari CSV, JSON + JS, atau tetap HTML manual?~~
+   Sudah diputuskan: build script CSV → HTML statis (`scripts/build-menu.mjs`).
 4. **Tentang dan Lokasi:** tetap dua halaman atau digabung?
 5. **Footer:** informasi apa yang wajib tampil di semua halaman?
 
 ## 10. Kesimpulan
 
-Prototipe layak dilanjutkan, tetapi belum layak disebut final. Struktur dan interaksi
-utama sudah benar; yang perlu dibereskan adalah konten asli, beberapa detail aksesibilitas,
-sumber data menu, dan bukti pengujian.
+prototipe layak dilanjutkan, tetapi belum layak disebut final. Struktur dan interaksi
+utama sudah benar; yang perlu dibereskan adalah konten asli, detail aksesibilitas yang
+belum diuji di perangkat, dan bukti pengujian.
 
-Rekomendasi: Tahap A sudah selesai kecuali A-03. Putuskan sumber data menu, lalu
-kumpulkan konten. Jangan menambah fitur baru sebelum temuan P0 dan P1 selesai.
+Rekomendasi: Tahap A sudah selesai. Berikutnya Tahap B: kumpulkan konten dan aset dari
+pemilik, isi `content/menu.csv`, lalu ganti placeholder. Jangan menambah fitur baru
+sebelum temuan P0 dan P1 selesai.

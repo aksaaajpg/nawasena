@@ -25,7 +25,7 @@
 
 ## B. Menu dan harga
 
-Gunakan `content/menu-template.csv` untuk mengumpulkan data.
+Gunakan `content/menu.csv` untuk mengumpulkan data.
 
 - [ ] Daftar menu final (tidak ada item yang sudah tidak dijual)
 - [ ] Kategori setiap item: Makanan atau Minuman
