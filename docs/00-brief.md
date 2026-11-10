@@ -2,7 +2,8 @@
 
 **Versi:** 0.1 (draft)
 **Tanggal:** 10 November 2026
-**Status:** Belum lengkap. Bagian bertanda `TBD` harus diisi sebelum PRD disusun.
+**Status:** Belum lengkap. Bagian bertanda `TBD` harus diisi sebelum PRD difinalkan.
+PRD draft 0.1 sudah disusun di `docs/05-prd.md` dengan asumsi yang ditandai.
 
 ---
 
