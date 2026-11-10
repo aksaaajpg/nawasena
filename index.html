@@ -66,7 +66,7 @@
         </div>
 
         <div class="mega-menu__feature">
-          <div class="mega-menu__media" aria-label="Contoh foto dan video suasana kedai">
+          <div class="mega-menu__media" role="group" aria-label="Contoh foto dan video suasana kedai">
             <figure class="mega-media">
               <!-- Setelah video tersedia, tambahkan atribut autoplay muted loop playsinline
                    dan aktifkan kembali baris <source> di bawah. -->
@@ -94,7 +94,7 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero-slider" data-slider role="region" aria-roledescription="carousel" aria-label="Foto dan video suasana NAWASENA">
       <div class="hero-slider__track" data-slider-track>
         <article class="hero-slide is-active" role="group" aria-roledescription="slide" aria-label="1 dari 3: Foto suasana kedai">
@@ -107,7 +107,6 @@
             <!-- Setelah video asli tersedia, aktifkan baris <source> di bawah. -->
             <!-- <source src="/assets/video/nawasena-loop.mp4" type="video/mp4"> -->
           </video>
-          <span class="hero-slide__play" aria-hidden="true"></span>
           <span class="hero-slide__tag">Contoh video · Suasana kedai</span>
         </article>
 
@@ -183,65 +182,6 @@
             <span class="text-link">Lihat minuman &rarr;</span>
           </div>
         </a>
-      </div>
-    </section>
-
-    <section class="section section--alt">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Contoh tata letak</p>
-          <h2>Kartu menu</h2>
-          <p class="section-note">
-            Bagian ini hanya memperlihatkan bentuk kartu. Nama, harga, dan foto akan
-            diganti dengan data resmi dari pemilik.
-          </p>
-        </div>
-
-        <div class="menu-grid">
-          <article class="menu-card">
-            <div class="ph ph--food" role="img" aria-label="Placeholder foto menu">
-              <span>Foto menu</span>
-            </div>
-            <div class="menu-card__body">
-              <h3>Nama menu</h3>
-              <p>Deskripsi singkat menu.</p>
-              <p class="price">Harga menyusul</p>
-            </div>
-          </article>
-
-          <article class="menu-card">
-            <div class="ph ph--food" role="img" aria-label="Placeholder foto menu">
-              <span>Foto menu</span>
-            </div>
-            <div class="menu-card__body">
-              <h3>Nama menu</h3>
-              <p>Deskripsi singkat menu.</p>
-              <p class="price">Harga menyusul</p>
-            </div>
-          </article>
-
-          <article class="menu-card">
-            <div class="ph ph--drink" role="img" aria-label="Placeholder foto menu">
-              <span>Foto menu</span>
-            </div>
-            <div class="menu-card__body">
-              <h3>Nama menu</h3>
-              <p>Deskripsi singkat menu.</p>
-              <p class="price">Harga menyusul</p>
-            </div>
-          </article>
-
-          <article class="menu-card">
-            <div class="ph ph--drink" role="img" aria-label="Placeholder foto menu">
-              <span>Foto menu</span>
-            </div>
-            <div class="menu-card__body">
-              <h3>Nama menu</h3>
-              <p>Deskripsi singkat menu.</p>
-              <p class="price">Harga menyusul</p>
-            </div>
-          </article>
-        </div>
       </div>
     </section>
 

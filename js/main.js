@@ -2,6 +2,7 @@ const megaMenu = document.querySelector("#mega-menu");
 const megaToggles = document.querySelectorAll("[data-mega-toggle]");
 const megaClose = document.querySelector("[data-mega-close]");
 const siteHeader = document.querySelector("[data-header]");
+const headerInner = document.querySelector(".header-inner");
 const menuButton = document.querySelector(".nav-link--menu");
 const mobileToggle = document.querySelector(".nav-toggle");
 const pageMain = document.querySelector("main");
@@ -11,6 +12,14 @@ const isMobile = () => window.matchMedia("(max-width: 800px)").matches;
 
 function focusMenuTrigger() {
   (isMobile() ? mobileToggle : menuButton)?.focus();
+}
+
+function getFocusable(container) {
+  return Array.from(
+    container.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )
+  ).filter((element) => element.getClientRects().length > 0);
 }
 
 function setMegaOpen(open) {
@@ -29,10 +38,18 @@ function setMegaOpen(open) {
   if (isMobile() && open) {
     pageMain?.setAttribute("inert", "");
     pageFooter?.setAttribute("inert", "");
+    headerInner?.setAttribute("inert", "");
+    megaMenu.setAttribute("role", "dialog");
+    megaMenu.setAttribute("aria-modal", "true");
+    megaMenu.setAttribute("aria-label", "Menu navigasi");
     megaClose?.focus();
   } else {
     pageMain?.removeAttribute("inert");
     pageFooter?.removeAttribute("inert");
+    headerInner?.removeAttribute("inert");
+    megaMenu.removeAttribute("role");
+    megaMenu.removeAttribute("aria-modal");
+    megaMenu.removeAttribute("aria-label");
   }
 }
 
@@ -48,14 +65,40 @@ megaClose?.addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && megaMenu && !megaMenu.hidden) {
+  if (!megaMenu || megaMenu.hidden) return;
+
+  if (event.key === "Escape") {
     setMegaOpen(false);
     focusMenuTrigger();
+    return;
+  }
+
+  if (event.key !== "Tab" || !isMobile()) return;
+
+  const focusable = getFocusable(megaMenu);
+  if (!focusable.length) return;
+
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+
+  if (!megaMenu.contains(document.activeElement)) {
+    event.preventDefault();
+    first.focus();
+  } else if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
   }
 });
 
 window.addEventListener("resize", () => {
-  if (!isMobile() && megaMenu && !megaMenu.hidden) setMegaOpen(false);
+  if (!isMobile() && megaMenu && !megaMenu.hidden) {
+    const restoreFocus = megaMenu.contains(document.activeElement);
+    setMegaOpen(false);
+    if (restoreFocus) menuButton?.focus();
+  }
 });
 
 document.addEventListener("click", (event) => {

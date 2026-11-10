@@ -22,7 +22,7 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
         <a class="nav-link" href="/">Beranda</a>
-        <button class="nav-link nav-link--menu is-active" type="button" data-mega-toggle aria-expanded="false" aria-controls="mega-menu">
+        <button class="nav-link nav-link--menu is-active" type="button" data-mega-toggle aria-expanded="false" aria-controls="mega-menu" aria-current="page">
           Menu
           <span class="nav-chevron" aria-hidden="true"></span>
         </button>
@@ -66,7 +66,7 @@
         </div>
 
         <div class="mega-menu__feature">
-          <div class="mega-menu__media" aria-label="Contoh foto dan video suasana kedai">
+          <div class="mega-menu__media" role="group" aria-label="Contoh foto dan video suasana kedai">
             <figure class="mega-media">
               <!-- Setelah video tersedia, tambahkan atribut autoplay muted loop playsinline
                    dan aktifkan kembali baris <source> di bawah. -->
@@ -94,7 +94,7 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="category-hero">
       <div class="ph ph--drink" role="img" aria-label="Placeholder foto minuman">
         <span>Foto minuman</span>
@@ -115,6 +115,7 @@
         <a href="/menu/minuman/" aria-current="page">Minuman</a>
       </nav>
 
+      <h2 class="visually-hidden">Daftar menu Minuman</h2>
       <div class="menu-grid">
         <article class="menu-card">
           <div class="ph ph--drink" role="img" aria-label="Placeholder foto menu">
@@ -183,7 +184,7 @@
         </article>
       </div>
 
-      <p class="section-note" style="margin-top: 2rem;">
+      <p class="section-note section-note--spaced">
         Data menu masih placeholder. Jumlah item dan isi kartu akan disesuaikan setelah
         daftar resmi dari pemilik tersedia.
       </p>

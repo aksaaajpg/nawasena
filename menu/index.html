@@ -22,7 +22,7 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
         <a class="nav-link" href="/">Beranda</a>
-        <button class="nav-link nav-link--menu is-active" type="button" data-mega-toggle aria-expanded="false" aria-controls="mega-menu">
+        <button class="nav-link nav-link--menu is-active" type="button" data-mega-toggle aria-expanded="false" aria-controls="mega-menu" aria-current="page">
           Menu
           <span class="nav-chevron" aria-hidden="true"></span>
         </button>
@@ -66,7 +66,7 @@
         </div>
 
         <div class="mega-menu__feature">
-          <div class="mega-menu__media" aria-label="Contoh foto dan video suasana kedai">
+          <div class="mega-menu__media" role="group" aria-label="Contoh foto dan video suasana kedai">
             <figure class="mega-media">
               <!-- Setelah video tersedia, tambahkan atribut autoplay muted loop playsinline
                    dan aktifkan kembali baris <source> di bawah. -->
@@ -94,7 +94,7 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="page-hero container">
       <p class="eyebrow">Katalog</p>
       <h1>Menu</h1>

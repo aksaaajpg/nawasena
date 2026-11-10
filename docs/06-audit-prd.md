@@ -3,7 +3,7 @@
 **Tanggal:** 10 November 2026
 **Acuan:** `docs/05-prd.md` versi 0.1
 **Cakupan:** 6 halaman, CSS, JavaScript, struktur konten, dan aksesibilitas dasar
-**Status:** Audit selesai. Belum ada perubahan kode pada tahap ini.
+**Status:** Audit selesai. Perbaikan Tahap A sudah dikerjakan, kecuali A-03 yang menunggu keputusan sumber data menu.
 
 ## 1. Ringkasan
 
@@ -90,6 +90,10 @@ Severity:
 - **P1** — harus diperbaiki sebelum rilis; memengaruhi requirement, aksesibilitas,
   atau kepercayaan pengguna.
 - **P2** — sebaiknya diperbaiki; polish, SEO, atau ketahanan jangka panjang.
+
+**Status Tahap A (10 November 2026):** A-04, A-05, A-06, A-07, A-08, A-10,
+A-13, A-17, A-18, A-19, dan A-20 sudah diperbaiki di kode. A-03 masih menunggu
+keputusan sumber data menu. Temuan lainnya tetap terbuka.
 
 ### A-01 — Konten dan aset asli belum ada
 
@@ -381,8 +385,8 @@ Keterangan: **P** pass, **S** partial, **F** fail, **G** gap, **O** opsional.
 | FR-G02 | P | Navigasi desktop lengkap |
 | FR-G03 | P | Mega menu + 3 kartu media |
 | FR-G04 | P | Escape, klik luar, tombol tutup mobile |
-| FR-G05 | P | Menu mobile layar penuh |
-| FR-G06 | S | `aria-current` belum ada di tombol Menu |
+| FR-G05 | P | Menu mobile layar penuh dengan dialog, focus trap, dan `inert` |
+| FR-G06 | P | `aria-current="page"` sudah ada di tombol Menu halaman Menu dan kategori |
 | FR-G07 | S | Footer belum memuat alamat/jam/kontak |
 | FR-G08 | P | Announcement bar di semua halaman kecuali Beranda |
 | FR-G09 | P | `lang`, title, description unik |
@@ -394,14 +398,14 @@ Keterangan: **P** pass, **S** partial, **F** fail, **G** gap, **O** opsional.
 | FR-H01 | P | Full-bleed 100svh |
 | FR-H02 | S | Slot video ada; file video belum ada |
 | FR-H03 | P | Interval 6 detik |
-| FR-H04 | P | Panah, titik, jeda |
+| FR-H04 | P | Panah, titik dengan target 44 px, jeda |
 | FR-H05 | P | Fokus dan tab tersembunyi menghentikan autoplay |
 | FR-H06 | P | Reduced motion |
 | FR-H07 | P | Swipe pointer |
 | FR-H08 | P | Header transparan lalu solid |
 | FR-H09 | P | Judul, lead, CTA |
 | FR-H10 | P | Dua kartu kategori |
-| FR-H11 | F | Section menu contoh masih tampil |
+| FR-H11 | P | Section menu contoh sudah dihapus; menunggu menu unggulan asli |
 | FR-H12 | P | Ringkasan Tentang dan Lokasi |
 
 ### Menu
@@ -450,12 +454,12 @@ Keterangan: **P** pass, **S** partial, **F** fail, **G** gap, **O** opsional.
 | ID | Status | Catatan |
 |---|---|---|
 | NFR-01 | S | Breakpoint ada; belum diuji di perangkat |
-| NFR-02 | S | Beberapa gap fokus, heading, target sentuh |
+| NFR-02 | S | Fokus, heading, dan target sentuh sudah diperbaiki; belum diuji di perangkat |
 | NFR-03 | S | Ringan, tetapi belum diukur Lighthouse |
-| NFR-04 | S | Title/meta ada; heading dan SEO sosial belum |
+| NFR-04 | S | Title/meta ada; heading sudah rapi, SEO sosial belum |
 | NFR-05 | P | HTML + CSS + JS tanpa library berat |
 | NFR-06 | F | Belum deploy |
-| NFR-07 | F | Menu masih hardcoded |
+| NFR-07 | F | Menu masih hardcoded; sumber data menunggu keputusan A-03 |
 | NFR-08 | P | Tidak ada form/pelacakan |
 
 ## 6. Acceptance criteria
@@ -466,7 +470,7 @@ Keterangan: **P** pass, **S** partial, **F** fail, **G** gap, **O** opsional.
 | Tidak ada teks placeholder | Belum |
 | Semua item punya nama, harga, foto resmi | Belum |
 | Harga format konsisten | Belum |
-| Navigasi keyboard desktop/mobile | Sebagian; focus trap mobile belum |
+| Navigasi keyboard desktop/mobile | Sebagian; focus trap mobile sudah diperbaiki, belum diuji browser |
 | Mega menu bisa ditutup Escape dan klik luar | Lulus |
 | Hero autoplay, jeda, reduced motion | Lulus; video masih poster |
 | Tidak ada overflow di 360 px | Belum diuji |
@@ -498,18 +502,24 @@ Keterangan: **P** pass, **S** partial, **F** fail, **G** gap, **O** opsional.
 
 ### Tahap A — bisa dikerjakan sekarang, tanpa menunggu pemilik
 
-1. Sembunyikan section menu contoh di Beranda (A-04).
-2. Perbesar target klik titik slide (A-05).
-3. Izinkan pinch zoom di hero (A-06).
-4. Perbaiki dialog dan focus trap menu mobile (A-07).
-5. Perbaiki hierarki heading kategori (A-08).
-6. Tambahkan `aria-current` pada tombol Menu (A-10).
-7. Hapus atau perjelas ikon play video (A-13).
-8. Tambahkan `tabindex="-1"` pada `main` (A-17).
-9. Tambahkan fallback `100vh` (A-18).
-10. Pindahkan inline style ke CSS (A-19).
-11. Tambahkan `role="group"` pada media mega menu (A-20).
-12. Putuskan dan kerjakan sumber data menu (A-03).
+| # | Tindakan | Status |
+|---|---|---|
+| 1 | Sembunyikan section menu contoh di Beranda (A-04) | Selesai |
+| 2 | Perbesar target klik titik slide (A-05) | Selesai |
+| 3 | Izinkan pinch zoom di hero (A-06) | Selesai |
+| 4 | Perbaiki dialog dan focus trap menu mobile (A-07) | Selesai |
+| 5 | Perbaiki hierarki heading kategori (A-08) | Selesai |
+| 6 | Tambahkan `aria-current` pada tombol Menu (A-10) | Selesai |
+| 7 | Hapus ikon play video yang menyesatkan (A-13) | Selesai |
+| 8 | Tambahkan `tabindex="-1"` pada `main` (A-17) | Selesai |
+| 9 | Tambahkan fallback `100vh` (A-18) | Selesai |
+| 10 | Pindahkan inline style ke CSS (A-19) | Selesai |
+| 11 | Tambahkan `role="group"` pada media mega menu (A-20) | Selesai |
+| 12 | Putuskan dan kerjakan sumber data menu (A-03) | Menunggu keputusan |
+
+Validasi Tahap A: `node --check js/main.js` lulus, kurung CSS seimbang (232/232),
+tidak ada `style=` atau ikon play tersisa, semua rute dan aset utama HTTP 200,
+tidak ada tautan internal rusak, tidak ada ID duplikat, dan tidak ada lompatan heading.
 
 ### Tahap B — setelah konten dari pemilik masuk
 
@@ -531,7 +541,8 @@ Keterangan: **P** pass, **S** partial, **F** fail, **G** gap, **O** opsional.
 ## 9. Keputusan yang dibutuhkan
 
 1. **Video:** tetap tampil sebagai poster sampai video ada, atau hapus slide video dulu?
-2. **Menu unggulan:** sembunyikan section Beranda sekarang, atau tunggu pemilik?
+2. ~~**Menu unggulan:** sembunyikan section Beranda sekarang, atau tunggu pemilik?~~
+   Sudah diputuskan: section dihapus sampai ada menu unggulan asli.
 3. **Sumber data menu:** build script dari CSV, JSON + JS, atau tetap HTML manual?
 4. **Tentang dan Lokasi:** tetap dua halaman atau digabung?
 5. **Footer:** informasi apa yang wajib tampil di semua halaman?
@@ -542,5 +553,5 @@ Prototipe layak dilanjutkan, tetapi belum layak disebut final. Struktur dan inte
 utama sudah benar; yang perlu dibereskan adalah konten asli, beberapa detail aksesibilitas,
 sumber data menu, dan bukti pengujian.
 
-Rekomendasi: kerjakan Tahap A lebih dulu, lalu kumpulkan konten. Jangan menambah fitur
-baru sebelum temuan P0 dan P1 selesai.
+Rekomendasi: Tahap A sudah selesai kecuali A-03. Putuskan sumber data menu, lalu
+kumpulkan konten. Jangan menambah fitur baru sebelum temuan P0 dan P1 selesai.
