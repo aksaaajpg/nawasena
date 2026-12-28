@@ -23,7 +23,7 @@ Panduan lengkap untuk meminta data ke pemilik ada di
 | `deskripsi` | Tidak | Maksimal 1–2 kalimat; apit dengan tanda kutip jika ada koma |
 | `varian` | Tidak | Contoh: `Hot/Ice`, `Original/Spicy` |
 | `tersedia` | Tidak | `ya` atau `tidak`; kosong dianggap `ya` |
-| `foto` | Ya saat rilis | Nama file di `assets/images/`, tanpa folder atau URL |
+| `foto` | Ya saat rilis | Path relatif di `assets/images/`, misalnya `menu/makanan/burger.png` atau `menu/minuman/macha.png` |
 | `catatan` | Tidak | Catatan internal; tidak ditampilkan di website |
 
 Contoh format (jangan disalin sebagai data asli):
@@ -35,11 +35,14 @@ Contoh Item,Minuman,15000,"Deskripsi singkat, boleh ada koma",Hot/Ice,ya,minuman
 
 ## Aturan penamaan file
 
-Gunakan huruf kecil, tanda hubung, dan nama yang jelas.
+Simpan foto kartu menu di `assets/images/menu/makanan/` atau
+`assets/images/menu/minuman/` sesuai kategori. Foto lain di luar folder menu bisa
+dipakai untuk latar dan bagian lain situs. Nama file yang sudah ada boleh dipakai;
+untuk file baru, gunakan huruf kecil, tanda hubung, dan nama yang jelas.
 
 ```text
-makanan-chicken-katsu.jpg
-minuman-americano-ice.jpg
+menu/makanan/chicken-katsu.jpg
+menu/minuman/americano-ice.jpg
 suasana-interior-01.jpg
 logo-nawasena-putih.svg
 ```
@@ -61,6 +64,9 @@ node scripts/build-menu.mjs
 
 Script menulis kartu menu ke `menu/makanan/index.html` dan `menu/minuman/index.html`
 di antara marker `BEGIN MENU` dan `END MENU`. Jangan mengedit bagian itu manual.
+Script juga membangun `js/menu-data.js`, katalog yang dipakai keranjang dan
+formulir reservasi. Setelah mengubah harga, ketersediaan, atau item di CSV,
+jalankan generator agar kartu menu dan keranjang tetap sinkron.
 
 Perintah lain:
 
@@ -76,7 +82,7 @@ placeholder “Foto menyusul” dan build memberi peringatan.
 
 1. Hapus semua baris contoh dari `menu.csv`.
 2. Pastikan setiap item punya kategori, harga, dan foto resmi.
-3. Cocokkan nama file foto dengan kolom `foto`.
+3. Cocokkan path foto di kolom `foto` dengan file di `assets/images/`.
 4. Simpan foto asli (jangan kirim lewat kompresi WhatsApp jika ada file aslinya).
 5. Jalankan `node scripts/build-menu.mjs --strict`.
 6. Minta konfirmasi pemilik bahwa semua data boleh dipublikasikan.

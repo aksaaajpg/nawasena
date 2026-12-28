@@ -40,7 +40,7 @@ nama kolom. Simpan kembali sebagai **CSV dengan pemisah koma**, bukan titik koma
 | `deskripsi` | Tidak | 1–2 kalimat. Apit dengan tanda kutip jika ada koma |
 | `varian` | Tidak | Contoh: `Hot/Ice`, `Original/Spicy`, `Regular/Large` |
 | `tersedia` | Tidak | `ya` atau `tidak`. Kosong dianggap `ya` |
-| `foto` | Ya saat rilis | Nama file saja, tanpa folder atau URL. Contoh: `minuman-americano.jpg` |
+| `foto` | Ya saat rilis | Path relatif di `assets/images/`, misalnya `menu/minuman/americano-ice.png`; tanpa URL |
 | `catatan` | Tidak | Catatan internal, tidak tampil di website |
 
 Contoh format — **jangan disalin sebagai data asli**:
@@ -99,8 +99,8 @@ Itu memang gerbang rilis, bukan error.
 Gunakan huruf kecil, tanda hubung, dan nama yang jelas:
 
 ```text
-makanan-chicken-katsu.jpg
-minuman-americano-ice.jpg
+menu/makanan/chicken-katsu.jpg
+menu/minuman/americano-ice.jpg
 suasana-interior-01.jpg
 logo-nawasena-putih.svg
 ```
@@ -112,8 +112,10 @@ IMG_20261110_123456.jpg
 foto baru (1).png
 ```
 
-Taruh foto di `assets/images/` dan logo di `assets/logo/`. Nama file di kolom `foto`
-harus sama persis dengan nama file yang ditaruh.
+Taruh foto menu di `assets/images/menu/makanan/` atau `assets/images/menu/minuman/`
+sesuai kategori. Foto latar dan foto kedai tetap di luar folder menu; logo di
+`assets/logo/`. Path di kolom `foto` harus sama persis dengan lokasi file relatif
+terhadap `assets/images/`.
 
 ---
 

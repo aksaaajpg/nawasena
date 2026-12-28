@@ -3,18 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tentang — NAWASENA</title>
+  <title>Tentang · NAWASENA</title>
   <meta name="description" content="Tentang NAWASENA, kedai kopi yang juga menyajikan makanan dan minuman.">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body data-page="tentang">
   <a class="skip-link" href="#main">Lewati ke konten</a>
-
-  <div class="announcement-bar">
-    <div class="container announcement-inner">
-      <p>NAWASENA &middot; Kedai kopi, makanan, dan minuman</p>
-    </div>
-  </div>
 
   <header class="site-header" data-header>
     <div class="header-inner">
@@ -28,6 +22,7 @@
         </button>
         <a class="nav-link" href="/tentang/" aria-current="page">Tentang</a>
         <a class="nav-link" href="/lokasi/">Lokasi</a>
+        <a class="nav-link" href="/#reservasi">Reservasi</a>
       </nav>
 
       <button class="nav-toggle" type="button" data-mega-toggle aria-expanded="false" aria-controls="mega-menu" aria-label="Buka menu">
@@ -62,65 +57,104 @@
             <a href="/">Beranda</a>
             <a href="/tentang/">Tentang</a>
             <a href="/lokasi/">Lokasi</a>
+            <a href="/#reservasi">Reservasi</a>
           </nav>
         </div>
 
         <div class="mega-menu__feature">
-          <div class="mega-menu__media" role="group" aria-label="Contoh foto dan video suasana kedai">
+          <div class="mega-menu__media" role="group" aria-label="Tiga video suasana NAWASENA">
             <figure class="mega-media">
-              <!-- Setelah video tersedia, tambahkan atribut autoplay muted loop playsinline
-                   dan aktifkan kembali baris <source> di bawah. -->
-              <video class="mega-media__video" poster="/assets/images/hero-video-poster.jpg" preload="none" muted playsinline aria-label="Contoh video suasana NAWASENA">
-                <!-- Setelah video tersedia, tambahkan:
-                     <source src="/assets/video/nawasena-loop.mp4" type="video/mp4"> -->
+              <video class="mega-media__video" width="1920" height="1080" preload="none" muted playsinline loop aria-label="Video suasana NAWASENA 1">
+                <source src="/assets/video/menu_suasana1.mp4" type="video/mp4">
                 Browser tidak mendukung video.
               </video>
-              <figcaption class="mega-media__tag">Video</figcaption>
             </figure>
 
             <figure class="mega-media">
-              <img class="mega-media__img" src="/assets/images/hero-foto-1.jpg" alt="Contoh foto suasana kedai" loading="lazy">
-              <figcaption class="mega-media__tag">Foto</figcaption>
+              <video class="mega-media__video" width="1920" height="1080" preload="none" muted playsinline loop aria-label="Video suasana NAWASENA 2">
+                <source src="/assets/video/menu_suasana2.mp4" type="video/mp4">
+                Browser tidak mendukung video.
+              </video>
             </figure>
 
             <figure class="mega-media">
-              <img class="mega-media__img" src="/assets/images/hero-foto-2.jpg" alt="Contoh foto menu" loading="lazy">
-              <figcaption class="mega-media__tag">Foto</figcaption>
+              <video class="mega-media__video" width="1920" height="1080" preload="none" muted playsinline loop aria-label="Video suasana NAWASENA 3">
+                <source src="/assets/video/menu_suasana3.mp4" type="video/mp4">
+                Browser tidak mendukung video.
+              </video>
             </figure>
           </div>
-          <p class="mega-media__caption">Foto dan video suasana kedai akan segera hadir.</p>
+          <p class="mega-media__caption">Suasana dan proses penyiapan di NAWASENA.</p>
         </div>
       </div>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="page-hero container">
-      <p class="eyebrow">Tentang</p>
-      <h1>NAWASENA</h1>
-      <p class="lead">
-        Kedai kopi yang juga menyajikan makanan dan minuman.
-      </p>
+    <section class="about-intro container">
+      <div class="about-intro__copy">
+        <h1>Tentang NAWASENA</h1>
+        <p class="lead">NAWASENA adalah kedai kopi di Jatibaru, Tanjung Bintang. Menunya juga mencakup matcha, teh, dan makanan seperti Beef Burger dan Mie Ayam.</p>
+        <a class="text-link" href="/menu/">Lihat menu NAWASENA</a>
+      </div>
+      <figure class="about-intro__photo">
+        <img src="/assets/images/tentang/02-tiga-minuman.png" alt="Tiga gelas minuman NAWASENA berwarna hijau, merah muda, dan cokelat" width="1114" height="1412" fetchpriority="high">
+      </figure>
     </section>
 
-    <section class="section container split">
-      <div class="ph ph--shop" role="img" aria-label="Foto kedai belum tersedia">
-        <span>Foto kedai / tim</span>
+    <section class="about-scene container" aria-labelledby="about-scene-heading">
+      <div class="about-scene__heading">
+        <h2 id="about-scene-heading">Ngopi di luar ruangan</h2>
       </div>
-      <div>
-        <p class="eyebrow">Cerita</p>
-        <h2>Cerita kami</h2>
-        <p>
-          Cerita resmi NAWASENA sedang disiapkan. Silakan kembali lagi untuk mengenal
-          kedai lebih dekat.
-        </p>
+      <figure>
+        <img src="/assets/images/tentang/tentang3.png" alt="Orang-orang duduk di kursi lipat di dekat tenda dan rumah pohon saat senja" width="1672" height="941" loading="lazy">
+      </figure>
+    </section>
+
+    <section class="about-story container" aria-labelledby="about-story-heading">
+      <figure>
+        <img src="/assets/images/tentang/tentang2.png" alt="Tim menyiapkan panggangan arang dan tumpukan roti di meja kayu luar ruangan di bawah pepohonan" width="1672" height="941" loading="lazy">
+      </figure>
+      <div class="about-story__copy">
+        <h2 id="about-story-heading">Menyiapkan panggangan</h2>
+        <p>Di meja kayu, tim menyiapkan arang dan roti burger sebelum mulai memanggang.</p>
       </div>
     </section>
 
-    <section class="section container">
+    <section class="about-story about-story--reverse container" aria-labelledby="about-tata-heading">
+      <figure>
+        <img src="/assets/images/tentang/tentang4.png" alt="Foto dari atas: beberapa orang menata burger, kentang, dan perkakas di meja kerja di luar ruangan" width="1672" height="941" loading="lazy">
+      </figure>
+      <div class="about-story__copy">
+        <h2 id="about-tata-heading">Merakit burger</h2>
+        <p>Roti dan isian ditata di meja, dengan kentang goreng dan kertas bungkus merah-putih di sampingnya.</p>
+      </div>
+    </section>
+
+    <section class="about-scene container" aria-labelledby="about-malam-heading">
+      <div class="about-scene__heading">
+        <h2 id="about-malam-heading">Burger di meja makan</h2>
+      </div>
+      <figure>
+        <img src="/assets/images/tentang/tentang1.png" alt="Malam hari di taman: burger dan kentang dibagikan ke tangan-tangan yang terangkat di sekeliling meja kecil" width="1672" height="941" loading="lazy">
+      </figure>
+    </section>
+
+    <section class="about-gallery container" aria-label="Makanan yang tersaji">
+      <figure>
+        <img src="/assets/images/tentang/tentang5.png" alt="Meja kayu penuh makanan: kentang goreng, burger terbungkus kertas merah-putih, dan kue panggang hangat" width="1672" height="941" loading="lazy">
+      </figure>
+      <figure>
+        <img src="/assets/images/tentang/tentang6.png" alt="Roti burger, kentang goreng, dan bawang karamel di piring putih, siap disajikan" width="1672" height="941" loading="lazy">
+      </figure>
+    </section>
+
+    <section class="about-outro container">
+      <h2>Mampir ke Jatibaru</h2>
+      <p>Kedai buka setiap hari pukul 11.00–23.00 WIB. Untuk pesan meja, ajukan reservasi lewat WhatsApp.</p>
       <div class="actions">
         <a class="btn btn--primary" href="/menu/">Lihat Menu</a>
-        <a class="btn btn--ghost" href="/lokasi/">Lokasi &amp; Jam</a>
+        <a class="btn btn--ghost" href="/#reservasi">Reservasi Meja</a>
       </div>
     </section>
   </main>
@@ -137,6 +171,8 @@
     </div>
   </footer>
 
+  <script src="/js/menu-data.js"></script>
   <script src="/js/main.js"></script>
+  <script src="/js/cart.js"></script>
 </body>
 </html>

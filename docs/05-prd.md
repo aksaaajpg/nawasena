@@ -161,7 +161,7 @@ Prioritas memakai label:
 |---|---|---|
 | FR-H01 | Hero memakai media layar penuh sebagai latar | Wajib |
 | FR-H02 | Hero menyediakan dua slide foto dan satu slide video | Wajib |
-| FR-H03 | Slide bergeser otomatis tiap 6 detik | Wajib |
+| FR-H03 | Ketiga slide Beranda menggunakan gambar dan bergeser otomatis setiap 5 detik; tidak ada durasi khusus video | Wajib |
 | FR-H04 | Ada kontrol panah, titik slide, dan tombol jeda | Wajib |
 | FR-H05 | Autoplay berhenti saat fokus keyboard masuk dan saat tab tidak aktif | Wajib |
 | FR-H06 | Autoplay mati jika `prefers-reduced-motion: reduce` | Wajib |

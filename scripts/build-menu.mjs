@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Membuat daftar menu statis di halaman Makanan dan Minuman dari content/menu.csv.
+ * Membuat daftar menu statis dan katalog keranjang dari content/menu.csv.
  *
  * Pemakaian:
  *   node scripts/build-menu.mjs            tulis hasil ke halaman
@@ -15,6 +15,7 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dataFile = join(root, "content", "menu.csv");
+const catalogFile = join(root, "js", "menu-data.js");
 const pages = {
   Makanan: join(root, "menu", "makanan", "index.html"),
   Minuman: join(root, "menu", "minuman", "index.html"),
@@ -34,6 +35,17 @@ const COLUMNS = [
   "catatan",
 ];
 const REQUIRED = ["nama_item", "kategori", "harga"];
+const categories = new Map([
+  ["makanan", "Makanan"],
+  ["minuman", "Minuman"],
+]);
+const HTML_ENTITIES = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;",
+};
 
 const args = new Set(process.argv.slice(2));
 const checkOnly = args.has("--check");
@@ -95,12 +107,7 @@ function parseCsv(source) {
 }
 
 function escapeHtml(value) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
+  return value.replace(/[&<>"']/g, (character) => HTML_ENTITIES[character]);
 }
 
 function cleanText(value) {
@@ -143,6 +150,31 @@ function parseAvailability(value) {
   }
 
   return null;
+}
+
+function parsePhoto(photoName, category, name, line) {
+  const categorySlug = category.toLowerCase();
+  const parts = photoName.split("/");
+  const menuPhoto = parts.length === 3 && parts[0] === "menu" && parts[1] === categorySlug && parts[2];
+  const invalidPath = (parts.length !== 1 && !menuPhoto) ||
+    parts.some((part) => part === "." || part === ".." || part.includes("\\")) ||
+    /^[a-z][a-z0-9+.-]*:/i.test(photoName);
+
+  if (invalidPath) {
+    errors.push(
+      `baris ${line}: foto "${photoName}" harus nama file di assets/images atau menu/${categorySlug}/nama-file, tanpa URL.`
+    );
+    return null;
+  }
+
+  if (photoName && existsSync(join(root, "assets", "images", photoName))) return photoName;
+
+  const message = photoName
+    ? `baris ${line}: file foto "${photoName}" tidak ditemukan di assets/images.`
+    : `baris ${line}: foto belum diisi untuk "${name}".`;
+  if (strict) errors.push(message);
+  else warnings.push(`${message} Placeholder dipakai.`);
+  return "";
 }
 
 function readMenu() {
@@ -200,9 +232,7 @@ function readMenu() {
       return;
     }
 
-    const category = { makanan: "Makanan", minuman: "Minuman" }[
-      cleanText(row.kategori ?? "").toLowerCase()
-    ];
+    const category = categories.get(cleanText(row.kategori ?? "").toLowerCase());
     if (!category) {
       errors.push(`baris ${line}: kategori "${row.kategori ?? ""}" harus Makanan atau Minuman.`);
       return;
@@ -217,23 +247,8 @@ function readMenu() {
       return;
     }
 
-    let photo = "";
-    const photoName = cleanText(row.foto ?? "");
-
-    if (!photoName) {
-      warnings.push(`baris ${line}: foto belum diisi untuk "${name}"; placeholder dipakai.`);
-    } else if (/[\\/]|\.\./.test(photoName) || /^[a-z][a-z0-9+.-]*:/i.test(photoName)) {
-      errors.push(
-        `baris ${line}: foto "${photoName}" harus nama file di assets/images, tanpa folder atau URL.`
-      );
-      return;
-    } else if (!existsSync(join(root, "assets", "images", photoName))) {
-      const message = `baris ${line}: file foto "${photoName}" tidak ditemukan di assets/images.`;
-      if (strict) errors.push(message);
-      else warnings.push(`${message} Placeholder dipakai.`);
-    } else {
-      photo = photoName;
-    }
+    const photo = parsePhoto(cleanText(row.foto ?? ""), category, name, line);
+    if (photo === null) return;
 
     items.push({
       name,
@@ -252,9 +267,7 @@ function readMenu() {
 
 function renderPhoto(item) {
   if (item.photo) {
-    return `          <img class="menu-card__img" src="/assets/images/${encodeURIComponent(
-      item.photo
-    )}" alt="Foto ${escapeHtml(item.name)}" loading="lazy" decoding="async">`;
+    return `          <img class="menu-card__img" src="${photoUrl(item)}" alt="Foto ${escapeHtml(item.name)}" loading="lazy" decoding="async">`;
   }
 
   const tone = item.category === "Makanan" ? "food" : "drink";
@@ -263,6 +276,14 @@ function renderPhoto(item) {
   )} menyusul">
             <span>Foto menyusul</span>
           </div>`;
+}
+
+function photoUrl(item) {
+  return item.photo ? `/assets/images/${item.photo.split("/").map(encodeURIComponent).join("/")}` : "";
+}
+
+function productId(item) {
+  return [item.category, item.name, item.variant].map(encodeURIComponent).join("/");
 }
 
 function renderCard(item) {
@@ -291,6 +312,7 @@ function renderCard(item) {
 
   lines.push(
     `            <p class="price">${formatRupiah(item.price)}</p>`,
+    `            <button class="btn btn--primary menu-card__add" type="button" data-cart-add="${escapeHtml(productId(item))}" aria-label="Tambah ke Keranjang ${escapeHtml(item.variant ? `${item.name} (${item.variant})` : item.name)}" hidden${item.available ? "" : " disabled"}>Tambah ke Keranjang</button>`,
     "          </div>",
     "        </article>"
   );
@@ -337,6 +359,13 @@ function replaceBlock(html, block, file) {
 
 const items = readMenu();
 
+const ids = new Set();
+for (const item of items) {
+  const id = productId(item);
+  if (ids.has(id)) errors.push(`baris ${item.line}: produk "${item.name}" memiliki kategori dan varian yang sama dengan produk lain.`);
+  ids.add(id);
+}
+
 for (const category of Object.keys(pages)) {
   if (strict && !items.some((item) => item.category === category)) {
     errors.push(`Kategori ${category} belum punya item.`);
@@ -364,7 +393,22 @@ for (const [category, file] of Object.entries(pages)) {
   outputs.push({ category, file, html, next });
 }
 
-const changed = outputs.some(({ html, next }) => html !== next);
+const catalog = items.map((item) => ({
+  id: productId(item),
+  name: item.name,
+  category: item.category,
+  price: item.price,
+  variant: item.variant,
+  available: item.available,
+  photo: photoUrl(item),
+}));
+const catalogSource = `// Generated by scripts/build-menu.mjs from content/menu.csv. Do not edit manually.\nconst menuCatalog = ${JSON.stringify(catalog, null, 2)};\n`;
+const existingCatalog = existsSync(catalogFile) ? readFileSync(catalogFile, "utf8") : "";
+const catalogChanged = catalogSource !== existingCatalog;
+const changed = catalogChanged || outputs.some(({ html, next }) => html !== next);
+
+if (catalogChanged && !checkOnly) writeFileSync(catalogFile, catalogSource);
+console.log(`Katalog keranjang: ${catalogChanged ? (checkOnly ? "belum sinkron" : "diperbarui") : "sudah sinkron"}`);
 
 for (const { category, file, html, next } of outputs) {
   if (!checkOnly && next !== html) {
@@ -379,7 +423,7 @@ for (const { category, file, html, next } of outputs) {
 }
 
 if (checkOnly && changed) {
-  console.error("\nHalaman belum sinkron. Jalankan: node scripts/build-menu.mjs");
+  console.error("\nHalaman atau katalog belum sinkron. Jalankan: node scripts/build-menu.mjs");
   process.exit(1);
 }
 
