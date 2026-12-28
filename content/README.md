@@ -23,7 +23,7 @@ Panduan lengkap untuk meminta data ke pemilik ada di
 | `deskripsi` | Tidak | Maksimal 1–2 kalimat; apit dengan tanda kutip jika ada koma |
 | `varian` | Tidak | Contoh: `Hot/Ice`, `Original/Spicy` |
 | `tersedia` | Tidak | `ya` atau `tidak`; kosong dianggap `ya` |
-| `foto` | Ya saat rilis | Path relatif di `assets/images/`, misalnya `menu/makanan/burger.png` atau `menu/minuman/macha.png` |
+| `foto` | Ya saat rilis | Path relatif di `assets/images/`, misalnya `menu/makanan/burger.webp` atau `menu/minuman/matcha.webp` |
 | `catatan` | Tidak | Catatan internal; tidak ditampilkan di website |
 
 Contoh format (jangan disalin sebagai data asli):

@@ -7,7 +7,7 @@ const menuCatalog = [
     "price": 15000,
     "variant": "",
     "available": true,
-    "photo": "/assets/images/menu/makanan/french%20fries.png"
+    "photo": "/assets/images/menu/makanan/french-fries.webp"
   },
   {
     "id": "Makanan/Chicken%20Katsu%20Rice/",
@@ -16,7 +16,7 @@ const menuCatalog = [
     "price": 15000,
     "variant": "",
     "available": true,
-    "photo": "/assets/images/menu/makanan/Chicken%20katsu.png"
+    "photo": "/assets/images/menu/makanan/chicken-katsu.webp"
   },
   {
     "id": "Makanan/Mie%20Ayam/",
@@ -25,7 +25,7 @@ const menuCatalog = [
     "price": 15000,
     "variant": "",
     "available": true,
-    "photo": "/assets/images/menu/makanan/mie%20ayam.png"
+    "photo": "/assets/images/menu/makanan/mie-ayam.webp"
   },
   {
     "id": "Makanan/Beef%20Burger/",
@@ -34,7 +34,7 @@ const menuCatalog = [
     "price": 15000,
     "variant": "",
     "available": true,
-    "photo": "/assets/images/menu/makanan/burger.png"
+    "photo": "/assets/images/menu/makanan/burger.webp"
   },
   {
     "id": "Minuman/Matcha%20Latte/",
@@ -43,7 +43,7 @@ const menuCatalog = [
     "price": 18000,
     "variant": "",
     "available": true,
-    "photo": "/assets/images/menu/minuman/macha.png"
+    "photo": "/assets/images/menu/minuman/matcha.webp"
   },
   {
     "id": "Minuman/Americano%20Ice/",
@@ -52,7 +52,7 @@ const menuCatalog = [
     "price": 18000,
     "variant": "",
     "available": true,
-    "photo": "/assets/images/menu/minuman/americano%20ice.png"
+    "photo": "/assets/images/menu/minuman/americano-ice.webp"
   },
   {
     "id": "Minuman/Black%20Tea%20Ice/",
@@ -61,6 +61,6 @@ const menuCatalog = [
     "price": 18000,
     "variant": "",
     "available": true,
-    "photo": "/assets/images/menu/minuman/black%20tea%20ice%20.png"
+    "photo": "/assets/images/menu/minuman/black-tea-ice.webp"
   }
 ];
